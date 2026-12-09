@@ -99,13 +99,24 @@ Every colour is a variable at the top of `GameSense-Forum.theme.css`. Change one
 --gs-post: #383837;    /* post background */
 ```
 
-### RGB stripe
+### RGB
 
-The stripe across the top of the window slides through the spectrum. Two more variables control it:
+Every spectrum line the theme draws (the stripe across the top of the window, and the line on profile popouts, dialogs, the sign-in box, call tiles and the incoming call popup) slides through the same colours and reads the same variables:
 
 ```css
---gs-rgb-speed: 8s;       /* seconds per loop, lower is faster */
---gs-rgb-state: running;  /* set to paused to turn the motion off */
+--gs-rgb-1: #1e5799;         /* first colour */
+--gs-rgb-2: #f300ff;         /* middle colour */
+--gs-rgb-3: #e0ff00;         /* last colour */
+--gs-rgb-speed: 8s;          /* seconds per loop, lower is faster */
+--gs-rgb-state: running;     /* paused = a still stripe */
+--gs-rgb-direction: normal;  /* reverse = slide the other way */
+--gs-rgb-size: 2px;          /* thickness; 0px hides every stripe */
+```
+
+For a gradient of your own with any number of colours, set `--gs-spectrum-loop` instead. Make its first and last colour the same so the loop has no seam:
+
+```css
+--gs-spectrum-loop: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red);
 ```
 
 ## Extras
@@ -121,7 +132,7 @@ powershell -ExecutionPolicy Bypass -File vencord-switch.ps1 on
 
 - **Terms of Service.** Client mods such as Vencord are against Discord's Terms of Service. Use this at your own risk.
 - **Not official.** This is a fan project. It is not affiliated with GameSense or Discord.
-- **Performance.** The theme uses no `:has()` selectors and no blur, the RGB stripe animates a single 2px element, and the plugin adds each name colour or date once instead of rebuilding styles while you scroll.
+- **Performance.** The theme uses no `:has()` selectors and no blur, the RGB lines animate one thin element each, and the plugin adds each name colour or date once instead of rebuilding styles while you scroll.
 - **Discord updates.** Discord renames parts of its interface from time to time, which can leave a panel unstyled until the theme is updated.
 - **Less tested.** The incoming-call popup, stage channels, the soundboard and Server Discovery are styled but have seen little testing.
 

@@ -2,7 +2,7 @@
  * @name GameSense Forum
  * @author GameSense Forum theme contributors
  * @description A compact, forum-inspired dark theme for Discord. Companion to the GameSense Forum Steam theme: same palette, spectrum stripe, lime actions, blue links and purple notifications.
- * @version 1.5.0
+ * @version 1.6.0
  */
 
 /* ------------------------------------------------------------------ *
@@ -39,7 +39,23 @@
     --gs-menu: #30302f;
     --gs-heading: #bbb;
     --gs-font: Verdana, Helvetica, Arial, sans-serif;
-    --gs-spectrum: linear-gradient(90deg, #1e5799, #f300ff 50%, #e0ff00);
+    /* RGB stripe: every spectrum line in the theme reads these.
+     *   --gs-rgb-1/2/3     the three colours
+     *   --gs-rgb-speed     seconds per loop
+     *   --gs-rgb-state     running | paused (paused = a still stripe)
+     *   --gs-rgb-direction normal | reverse
+     *   --gs-rgb-size      thickness; 0px hides every stripe
+     * For any other gradient, set --gs-spectrum-loop yourself; make its
+     * first and last colour the same so the loop has no seam. */
+    --gs-rgb-1: #1e5799;
+    --gs-rgb-2: #f300ff;
+    --gs-rgb-3: #e0ff00;
+    --gs-rgb-speed: 8s;
+    --gs-rgb-state: running;
+    --gs-rgb-direction: normal;
+    --gs-rgb-size: 2px;
+    --gs-spectrum: linear-gradient(90deg, var(--gs-rgb-1), var(--gs-rgb-2) 50%, var(--gs-rgb-3));
+    --gs-spectrum-loop: linear-gradient(90deg, var(--gs-rgb-1), var(--gs-rgb-2) 25%, var(--gs-rgb-3) 50%, var(--gs-rgb-2) 75%, var(--gs-rgb-1));
 }
 
 /* ------------------------------------------------------------------ *
@@ -55,6 +71,7 @@
     /* Type and shape */
     --font-primary: var(--gs-font) !important;
     --font-headline: var(--gs-font) !important;
+    --font-display: var(--gs-font) !important;
     --radius-xs: 2px !important;
     --radius-sm: 2px !important;
     --radius-md: 3px !important;
@@ -250,8 +267,6 @@
 body::before {
     content: "";
     position: fixed;
-    height: 2px;
-    z-index: 10000;
     pointer-events: none;
 }
 
@@ -460,7 +475,7 @@ aside[class*="sidebar_"] [class*="sectionList_"] {
 }
 
 /* Menu entries: bold blue links, the current one in plain text colour */
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"] {
     background: none !important;
     border-radius: 0 !important;
     color: var(--gs-link) !important;
@@ -469,21 +484,21 @@ aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] {
     transition: none !important;
 }
 
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] * {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"] * {
     font: inherit !important;
 }
 
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"]:hover {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"]:hover {
     color: var(--gs-link-hover) !important;
     text-decoration: underline;
 }
 
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"][class*="active_"] {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"][class*="active_"] {
     color: var(--gs-text) !important;
     text-decoration: none;
 }
 
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] :is(svg:not([class*="mask_"], [class*="mask_"] *), [class*="icon_"]) {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"] :is(svg:not([class*="mask_"], [class*="mask_"] *), [class*="icon_"]) {
     display: none !important;
 }
 
@@ -577,8 +592,8 @@ form[class*="authBox_"]::before {
     top: 1px;
     left: 1px;
     right: 1px;
-    height: 2px;
-    background: var(--gs-spectrum);
+    height: var(--gs-rgb-size);
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% 100% repeat-x;
 }
 
 /* The loader has no greeting, logo or QR panel */
@@ -656,8 +671,8 @@ form[class*="authBox_"] button[type="submit"] [class*="buttonChildrenWrapper_"] 
     top: 1px;
     left: 1px;
     right: 1px;
-    height: 2px;
-    background: var(--gs-spectrum);
+    height: var(--gs-rgb-size);
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% 100% repeat-x;
 }
 
 [class*="tipTitle_"]::after {
@@ -732,9 +747,9 @@ html {
 
 /* Lists that hard-code 16px: channels, DMs, members, friends, inputs */
 [class*="privateChannels_"] [class*="name_"],
-[class*="privateChannels_"] [class*="channel_"] a,
+[class*="privateChannels_"] :where(li)[class*="channel_"] a,
 [class*="members_"] [class*="name_"],
-[class*="peopleList_"] [class*="username_"],
+:where(main) [class*="peopleList_"] [class*="username_"],
 [class*="channelTextArea_"] [class*="textArea_"],
 [class*="searchBar_"] input,
 :is([class^="menu_"], [class*=" menu_"]) [class*="label_"] {
@@ -751,7 +766,7 @@ aside[class*="sidebar_"] {
     flex-basis: 176px !important;
 }
 
-aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] {
+aside[class*="sidebar_"] :where(ul)[class*="sectionList_"] [class*="item_"] {
     font-size: 11px !important;
 }
 
@@ -910,7 +925,7 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :is(img[cla
 }
 
 li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :is(img[class*="avatar_"], [class*="avatar_"]:not(img)),
-li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="avatar_"] img {
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :where(img)[class*="avatar_"] img {
     border-radius: 0 !important;
 }
 
@@ -962,7 +977,7 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
     background: var(--gs-panel);
 }
 
-[class*="peopleColumn_"] [class*="sectionTitle_"] {
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] {
     background: var(--gs-header) !important;
     border: 1px solid var(--gs-line);
     border-bottom: 2px solid var(--gs-lime);
@@ -970,7 +985,7 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
     padding: 4px 6px !important;
 }
 
-[class*="peopleColumn_"] [class*="sectionTitle_"] * {
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] * {
     color: #777 !important;
     font: 400 10px/1.4 var(--gs-font) !important;
     letter-spacing: 0 !important;
@@ -992,8 +1007,8 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
     background: var(--gs-hover) !important;
 }
 
-[class*="peopleListItem_"] + [class*="divider_"],
-[class*="peopleList_"] [class*="divider_"] {
+:where(main) [class*="peopleListItem_"] + [class*="divider_"],
+:where(main) [class*="peopleList_"] [class*="divider_"] {
     display: none !important;
 }
 
@@ -1008,24 +1023,24 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
     transform: translateY(-50%);
 }
 
-[class*="peopleListItem_"] [class*="username_"],
-[class*="peopleListItem_"] [class*="username_"] * {
+:where(main) [class*="peopleListItem_"] [class*="username_"],
+:where(main) [class*="peopleListItem_"] [class*="username_"] * {
     color: #ccc !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="peopleListItem_"]:hover [class*="username_"],
-[class*="peopleListItem_"]:hover [class*="username_"] * {
+:where(main) [class*="peopleListItem_"]:hover [class*="username_"],
+:where(main) [class*="peopleListItem_"]:hover [class*="username_"] * {
     color: #b4e61e !important;
 }
 
-[class*="peopleListItem_"] [class*="subtext_"],
-[class*="peopleListItem_"] [class*="subtext_"] * {
+:where(main) [class*="peopleListItem_"] [class*="subtext_"],
+:where(main) [class*="peopleListItem_"] [class*="subtext_"] * {
     font-size: 10px !important;
 }
 
 /* Right-hand cell, like the Topics / Posts columns */
-[class*="peopleListItem_"] [class*="actions_"] {
+:where(main) [class*="peopleListItem_"] [class*="actions_"] {
     align-self: stretch;
     background: var(--gs-menu);
     border-left: 1px solid var(--gs-line);
@@ -1034,7 +1049,7 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
 }
 
 /* Friends tab strip as the board menu: plain links on the grey bar */
-[class*="tabBar_"] > [class*="item_"] {
+:where(section) [class*="tabBar_"] > [class*="item_"] {
     background: none !important;
     border-radius: 0 !important;
     color: var(--gs-text) !important;
@@ -1043,15 +1058,15 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
     margin-inline: 0 12px !important;
 }
 
-[class*="tabBar_"] > [class*="item_"]:hover {
+:where(section) [class*="tabBar_"] > [class*="item_"]:hover {
     text-decoration: underline;
 }
 
-[class*="tabBar_"] > [class*="item_"][class*="selected_"] {
+:where(section) [class*="tabBar_"] > [class*="item_"][class*="selected_"] {
     color: var(--gs-lime) !important;
 }
 
-[class*="tabBar_"] > [class*="item_"][class*="addFriend_"] {
+:where(section) [class*="tabBar_"] > [class*="item_"][class*="addFriend_"] {
     background: var(--gs-field) !important;
     border: 1px solid var(--gs-field-border);
     color: #ccc !important;
@@ -1128,7 +1143,7 @@ li[id^="chat-messages-"] [class*="avatarDecoration_"] {
 }
 
 /* Friends table header at forum height */
-[class*="peopleColumn_"] [class*="sectionTitle_"] {
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] {
     height: auto !important;
     min-height: 0 !important;
 }
@@ -1219,14 +1234,14 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     padding: 6px 8px 0 !important;
 }
 
-[class*="privateChannelsHeaderContainer_"] > :first-child {
+:where(h2)[class*="privateChannelsHeaderContainer_"] > :first-child {
     flex: 1 1 0;
     font-size: 0 !important;
     letter-spacing: 0 !important;
     text-transform: none !important;
 }
 
-[class*="privateChannelsHeaderContainer_"] > :first-child::after {
+:where(h2)[class*="privateChannelsHeaderContainer_"] > :first-child::after {
     color: var(--gs-heading);
     content: "Private messages";
     font: 700 11px/1.4 var(--gs-font);
@@ -1247,7 +1262,7 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     padding: 0 !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"] {
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="interactive_"] {
     background: var(--gs-panel) !important;
     border: solid var(--gs-line);
     border-radius: 0 !important;
@@ -1256,30 +1271,30 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     height: 100% !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover,
-[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] {
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="interactive_"]:hover,
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="selected_"] {
     background: var(--gs-hover) !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] [class*="name_"],
-[class*="privateChannels_"] [class*="channel_"] [class*="name_"] * {
+[class*="privateChannels_"] :where(li)[class*="channel_"] [class*="name_"],
+[class*="privateChannels_"] :where(li)[class*="channel_"] [class*="name_"] * {
     color: var(--gs-link) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover [class*="name_"],
-[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover [class*="name_"] * {
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="interactive_"]:hover [class*="name_"],
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="interactive_"]:hover [class*="name_"] * {
     color: var(--gs-link-hover) !important;
 }
 
 /* The open conversation is plain text, like the forum's active menu entry */
-[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] [class*="name_"],
-[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] [class*="name_"] * {
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="selected_"] [class*="name_"],
+[class*="privateChannels_"] :where(li)[class*="channel_"] > [class*="selected_"] [class*="name_"] * {
     color: var(--gs-text) !important;
 }
 
-[class*="privateChannels_"] [class*="channel_"] [class*="subText_"],
-[class*="privateChannels_"] [class*="channel_"] [class*="subText_"] * {
+[class*="privateChannels_"] :where(li)[class*="channel_"] [class*="subText_"],
+[class*="privateChannels_"] :where(li)[class*="channel_"] [class*="subText_"] * {
     font-size: 10px !important;
 }
 
@@ -1625,7 +1640,9 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::after {
  * because Discord sets them inline on a wrapper.
  * ------------------------------------------------------------------ */
 :is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout),
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is(div, main, section, header, button) {
+.user-profile-sidebar :is(div, main, section, header, button),
+.user-profile-sidebar-redesign :is(div, main, section, header, button),
+.user-profile-popout :is(div, main, section, header, button) {
     --profile-gradient-primary-color: #272726 !important;
     --profile-gradient-secondary-color: #272726 !important;
     --profile-gradient-overlay-color: transparent !important;
@@ -1644,47 +1661,65 @@ li[id^="chat-messages-"] [class*="repliedMessage_"]::after {
     box-shadow: none !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([class*="inner_"], [class*="outer_"], [class*="body_"], [class*="profileBody_"], [class*="profileHeader_"], [class*="scroller_"], [class*="overlay_"], header, main, footer) {
+.user-profile-sidebar :is([class*="inner_"], [class*="outer_"], [class*="body_"], [class*="profileBody_"], [class*="profileHeader_"], [class*="scroller_"], [class*="overlay_"], header, main, footer),
+.user-profile-sidebar-redesign :is([class*="inner_"], [class*="outer_"], [class*="body_"], [class*="profileBody_"], [class*="profileHeader_"], [class*="scroller_"], [class*="overlay_"], header, main, footer),
+.user-profile-popout :is([class*="inner_"], [class*="outer_"], [class*="body_"], [class*="profileBody_"], [class*="profileHeader_"], [class*="scroller_"], [class*="overlay_"], header, main, footer) {
     background: none !important;
     box-shadow: none !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([class*="scrim_"], [class*="profileBanner_"], [class*="banner_"], [class*="profileEffects_"], [class*="avatarDecoration_"]) {
+.user-profile-sidebar :is([class*="scrim_"], [class*="profileBanner_"], [class*="banner_"], [class*="profileEffects_"], [class*="avatarDecoration_"]),
+.user-profile-sidebar-redesign :is([class*="scrim_"], [class*="profileBanner_"], [class*="banner_"], [class*="profileEffects_"], [class*="avatarDecoration_"]),
+.user-profile-popout :is([class*="scrim_"], [class*="profileBanner_"], [class*="banner_"], [class*="profileEffects_"], [class*="avatarDecoration_"]) {
     background: none !important;
     background-image: none !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="profileHeader_"] foreignObject {
+.user-profile-sidebar [class*="profileHeader_"] foreignObject,
+.user-profile-sidebar-redesign [class*="profileHeader_"] foreignObject,
+.user-profile-popout [class*="profileHeader_"] foreignObject {
     mask: none !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="profileHeader_"] img {
+.user-profile-sidebar [class*="profileHeader_"] img,
+.user-profile-sidebar-redesign [class*="profileHeader_"] img,
+.user-profile-popout [class*="profileHeader_"] img {
     border-radius: 0 !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="displayName_"] {
+.user-profile-sidebar [class*="displayName_"],
+.user-profile-sidebar-redesign [class*="displayName_"],
+.user-profile-popout [class*="displayName_"] {
     color: var(--gs-text) !important;
     font: 700 12px/1.4 var(--gs-font) !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([data-text-variant], [class*="markup_"], input, textarea) {
+.user-profile-sidebar :is([data-text-variant], [class*="markup_"], input, textarea),
+.user-profile-sidebar-redesign :is([data-text-variant], [class*="markup_"], input, textarea),
+.user-profile-popout :is([data-text-variant], [class*="markup_"], input, textarea) {
     font-family: var(--gs-font) !important;
     font-size: 11px !important;
     line-height: 1.4 !important;
 }
 
 /* Info sections and cards sit on the lighter strip, square */
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"]) {
+.user-profile-sidebar :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"]),
+.user-profile-sidebar-redesign :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"]),
+.user-profile-popout :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"]) {
     background: var(--gs-menu) !important;
     border: 0 !important;
     border-radius: 0 !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="avatar_"] foreignObject {
+.user-profile-sidebar [class*="avatar_"] foreignObject,
+.user-profile-sidebar-redesign [class*="avatar_"] foreignObject,
+.user-profile-popout [class*="avatar_"] foreignObject {
     mask: none !important;
 }
 
-:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="avatar_"] img {
+.user-profile-sidebar [class*="avatar_"] img,
+.user-profile-sidebar-redesign [class*="avatar_"] img,
+.user-profile-popout [class*="avatar_"] img {
     border-radius: 0 !important;
 }
 
@@ -1743,7 +1778,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="wrapper_"] {
     border-top-color: var(--gs-line) !important;
 }
 
-[class*="divider_"][class*="hasContent_"] [class*="content_"] {
+:where(ol) [class*="divider_"][class*="hasContent_"] [class*="content_"] {
     background: var(--gs-page) !important;
     color: var(--gs-text) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
@@ -1755,7 +1790,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="wrapper_"] {
  * No separate day divider: every post header already carries its date.
  * The red "NEW" line stays.
  * ------------------------------------------------------------------ */
-[class*="scrollerInner_"] > [class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) {
+:where(ol)[class*="scrollerInner_"] > [class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) {
     display: none !important;
 }
 
@@ -1785,7 +1820,7 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="wrapper_"] {
     align-items: center;
 }
 
-[class*="members_"] [class*="membersGroup_"] * {
+[class*="members_"] :where(h3)[class*="membersGroup_"] * {
     color: inherit !important;
     font: inherit !important;
     letter-spacing: 0 !important;
@@ -1839,14 +1874,24 @@ li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="wrapper_"] {
     font: 400 11px/1.4 var(--gs-font);
 }
 
-[class*="members_"] [class*="member_"] [class*="subText_"],
-[class*="members_"] [class*="member_"] [class*="subText_"] * {
+[class*="members_"] [class*="member_"] [class*="subText_"] {
     color: var(--gs-text) !important;
     flex: 1 1 0;
     font: 400 11px/1.4 var(--gs-font) !important;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+@scope ([class*="members_"] [class*="member_"] [class*="subText_"]) {
+    :scope * {
+        color: var(--gs-text) !important;
+        flex: 1 1 0;
+        font: 400 11px/1.4 var(--gs-font) !important;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
 }
 
 /* Members with no role colour use the shoutbox green */
@@ -2027,8 +2072,8 @@ ol[data-list-id="chat-messages"] > :not(li),
     padding: 0 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"] {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="wrapper_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="wrapper_"] {
     background: var(--gs-panel) !important;
     border: solid var(--gs-line);
     border-radius: 0 !important;
@@ -2038,54 +2083,54 @@ ol[data-list-id="chat-messages"] > :not(li),
     margin: 0 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover,
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover,
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="wrapper_"]:hover,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="wrapper_"]:hover,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeSelected_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeSelected_"] {
     background: var(--gs-hover) !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="link_"] {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="link_"] {
     background: none !important;
     border-radius: 0 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"] > span {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="name_"] > span {
     color: #ccc !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"] > span,
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"] > span {
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover :where(a)[class*="link_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover :where(a)[class*="link_"] [class*="name_"] > span,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"] > span {
     color: #b4e61e !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"] > span,
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"] > span {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"] > span,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"] > span {
     color: var(--gs-text) !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeMuted_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeMuted_"] [class*="name_"] {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeMuted_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeMuted_"] [class*="name_"] {
     opacity: 0.5;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="iconContainer_"] svg {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="iconContainer_"] svg {
     color: #4a4a49 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeUnread"] [class*="iconContainer_"] svg,
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeUnread"] [class*="iconContainer_"] svg {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeUnread"] [class*="iconContainer_"] svg,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeUnread"] [class*="iconContainer_"] svg {
     color: #5496d8 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after,
-[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > div > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after {
     color: var(--gs-link);
     content: "  [ New posts ]";
     font: 400 10px/1.4 var(--gs-font);
@@ -2093,7 +2138,7 @@ ol[data-list-id="chat-messages"] > :not(li),
 }
 
 /* Categories */
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="wrapperCommon_"] {
     align-items: center !important;
     background: var(--gs-header) !important;
     border: 1px solid var(--gs-line);
@@ -2103,8 +2148,8 @@ ol[data-list-id="chat-messages"] > :not(li),
     padding-block: 0 !important;
 }
 
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] [class*="name_"] > div {
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] > [class*="wrapperCommon_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] :where(h3)[class*="name_"] > div {
     color: var(--gs-heading) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
     letter-spacing: 0 !important;
@@ -2142,7 +2187,7 @@ ol[data-list-id="chat-messages"] > :not(li),
  * loader window: dark frame, spectrum line on top, ruled header/footer.
  * ------------------------------------------------------------------ */
 [class*="outerContainer_"] > [class*="container_"][class*="padding-size-"] {
-    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, var(--gs-panel) !important;
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% var(--gs-rgb-size) repeat-x, var(--gs-panel) !important;
     border: 1px solid var(--gs-line) !important;
     border-radius: 0 !important;
     box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
@@ -2281,9 +2326,9 @@ li[id^="chat-messages-"] > [class*="groupStart_"]:not([class*="isSystemMessage_"
  * fade/slide when a menu, popout or dialog opens. Nothing is animated
  * per message, so scrolling chat costs nothing extra.
  * ------------------------------------------------------------------ */
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"],
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"],
-[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"] > span,
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="wrapper_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="name_"],
+[class*="sidebarList_"] :where(li)[class*="containerDefault_"] [class*="name_"] > span,
 [class*="privateChannels_"] [class*="interactive_"],
 [class*="privateChannels_"] [class*="name_"],
 [class*="members_"] [class*="member_"],
@@ -2358,7 +2403,7 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
  * "Welcome to #channel" at the top of a channel: a forum block with a
  * grey header bar and the description as its body.
  * ------------------------------------------------------------------ */
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] {
     background: var(--gs-panel) !important;
     border: 1px solid var(--gs-line) !important;
     border-radius: 0 !important;
@@ -2367,11 +2412,11 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     padding: 0 !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="emptyChannelIcon_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="emptyChannelIcon_"] {
     display: none !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
     background: var(--gs-header) !important;
     color: var(--gs-heading) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
@@ -2379,18 +2424,18 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     padding: 8px !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] * {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] * {
     font: inherit !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] {
     color: var(--gs-text) !important;
     font: 400 11px/1.5 var(--gs-font) !important;
     margin: 0 !important;
     padding: 10px 12px !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
     margin: 0 !important;
     padding: 0 12px 10px !important;
 }
@@ -2412,12 +2457,12 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
 
 /* "Welcome to <server>" at the top of the first channel: same forum block
    as the channel welcome. */
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
     border-bottom: 1px solid var(--gs-lime) !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"],
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"],
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] {
     align-items: stretch !important;
     background: none !important;
     margin: 0 !important;
@@ -2427,7 +2472,7 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     width: auto !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] {
     background: var(--gs-header) !important;
     border-bottom: 1px solid var(--gs-lime) !important;
     color: var(--gs-heading) !important;
@@ -2437,13 +2482,13 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     text-align: left !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] * {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] * {
     display: inline !important;
     font: inherit !important;
     margin: 0 !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] ~ * {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] ~ * {
     color: var(--gs-text) !important;
     font: 400 11px/1.5 var(--gs-font) !important;
     margin: 0 !important;
@@ -2460,17 +2505,17 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     overflow: hidden;
 }
 
-[class*="guildInviteContainer_"] * {
+:where(ol) [class*="guildInviteContainer_"] * {
     border-radius: 0 !important;
     font-family: var(--gs-font) !important;
 }
 
-[class*="guildInviteContainer_"] [class*="mainContent_"],
-[class*="guildInviteContainer_"] [class*="cardHeightMeasure_"] {
+:where(ol) [class*="guildInviteContainer_"] [class*="mainContent_"],
+:where(ol) [class*="guildInviteContainer_"] [class*="cardHeightMeasure_"] {
     background: none !important;
 }
 
-[class*="guildInviteContainer_"] button {
+:where(ol) [class*="guildInviteContainer_"] button {
     background: var(--gs-lime) !important;
     border: 1px solid #0c0c0c !important;
     color: var(--gs-ink) !important;
@@ -2478,27 +2523,27 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
     min-height: 28px !important;
 }
 
-[class*="guildInviteContainer_"] button * {
+:where(ol) [class*="guildInviteContainer_"] button * {
     color: inherit !important;
     font: inherit !important;
 }
 
-[class*="guildInviteContainer_"] button:hover {
+:where(ol) [class*="guildInviteContainer_"] button:hover {
     filter: brightness(1.12);
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] > div {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] > div {
     margin: 0 !important;
     max-width: none !important;
     padding: 0 !important;
     width: auto !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] > :first-child::after {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] > :first-child::after {
     content: "\00a0";
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"]:not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"]:not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
     padding: 0 !important;
 }
 
@@ -2599,16 +2644,22 @@ li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > 
  * popup on screen, so it may need a second pass.
  * ------------------------------------------------------------------ */
 [class*="incomingCall_"] {
-    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, var(--gs-panel) !important;
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% var(--gs-rgb-size) repeat-x, var(--gs-panel) !important;
     border: 1px solid var(--gs-line) !important;
     border-radius: 0 !important;
     box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
 }
 
-[class*="incomingCall_"] *,
 [class*="incomingCallInner_"] {
     border-radius: 0 !important;
     font-family: var(--gs-font) !important;
+}
+
+@scope ([class*="incomingCall_"]) {
+    :scope * {
+        border-radius: 0 !important;
+        font-family: var(--gs-font) !important;
+    }
 }
 
 [class*="incomingCallInner_"] {
@@ -2650,7 +2701,7 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* Requests / Spam tabs: forum menu links, the open one in a lime-ruled box */
-[class*="topPill_"] > [class*="item_"] {
+:where(section) [class*="topPill_"] > [class*="item_"] {
     background: none !important;
     border: 1px solid transparent !important;
     border-radius: 0 !important;
@@ -2658,48 +2709,48 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding: 3px 8px !important;
 }
 
-[class*="topPill_"] > [class*="item_"],
-[class*="topPill_"] > [class*="item_"] * {
+:where(section) [class*="topPill_"] > [class*="item_"],
+:where(section) [class*="topPill_"] > [class*="item_"] * {
     color: var(--gs-link) !important;
     font: 400 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="topPill_"] > [class*="item_"]:hover,
-[class*="topPill_"] > [class*="item_"]:hover * {
+:where(section) [class*="topPill_"] > [class*="item_"]:hover,
+:where(section) [class*="topPill_"] > [class*="item_"]:hover * {
     color: var(--gs-link-hover) !important;
 }
 
-[class*="topPill_"] > [class*="item_"][class*="selected_"] {
+:where(section) [class*="topPill_"] > [class*="item_"][class*="selected_"] {
     background: var(--gs-inset) !important;
     border-color: var(--gs-line) !important;
     border-bottom-color: var(--gs-lime) !important;
 }
 
-[class*="topPill_"] > [class*="item_"][class*="selected_"],
-[class*="topPill_"] > [class*="item_"][class*="selected_"] * {
+:where(section) [class*="topPill_"] > [class*="item_"][class*="selected_"],
+:where(section) [class*="topPill_"] > [class*="item_"][class*="selected_"] * {
     color: var(--gs-text) !important;
     font-weight: 700 !important;
 }
 
 /* Start of a DM (also the request preview panel): no big avatar above the
    block (its decoration stuck out to the left), small forum text inside. */
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :is([role="img"], [class*="avatar"], svg, img):not(h3) {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :is([role="img"], [class*="avatar"], svg, img):not(h3) {
     display: none !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] :is(h1, h2, h3, [data-text-variant^="heading"]) {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] :is(h1, h2, h3, [data-text-variant^="heading"]) {
     color: var(--gs-link) !important;
     font: 700 12px/1.4 var(--gs-font) !important;
     margin: 0 0 6px !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button {
     border-radius: 0 !important;
     font: 700 11px/1.4 var(--gs-font) !important;
     min-height: 26px !important;
 }
 
-[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button * {
+:where(ol)[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button * {
     font: inherit !important;
 }
 
@@ -2774,8 +2825,8 @@ h2[class*="sectionTitle_"][class*="container_"] {
  * Friends lists (Online / All / Pending) and the "Other requests"
  * dialog: proper table rows, compact header bar, square avatars.
  * ------------------------------------------------------------------ */
-[class*="peopleColumn_"] [class*="sectionTitle_"] h2,
-[class*="peopleColumn_"] h2[class*="title_"][class*="container_"] {
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] h2,
+:where(main) [class*="peopleColumn_"] h2[class*="title_"][class*="container_"] {
     background: none !important;
     border: 0 !important;
     color: var(--gs-heading) !important;
@@ -2784,8 +2835,8 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding: 2px 0 !important;
 }
 
-[class*="peopleColumn_"] [class*="sectionTitle_"] button,
-[class*="peopleColumn_"] [class*="sectionTitle_"] button * {
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] button,
+:where(main) [class*="peopleColumn_"] [class*="sectionTitle_"] button * {
     color: var(--gs-link) !important;
     font: 400 10px/1.4 var(--gs-font) !important;
 }
@@ -2795,7 +2846,7 @@ h2[class*="sectionTitle_"][class*="container_"] {
     min-height: 40px;
 }
 
-[class*="peopleListItem_"] [class*="rowButton_"] {
+:where(main) [class*="peopleListItem_"] [class*="rowButton_"] {
     background: none !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -2804,20 +2855,20 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding-block: 2px !important;
 }
 
-[class*="peopleListItem_"] foreignObject {
+:where(main) [class*="peopleListItem_"] foreignObject {
     mask: none !important;
     -webkit-mask: none !important;
 }
 
-[class*="peopleListItem_"] :is(img, [class*="avatar_"]) {
+:where(main) [class*="peopleListItem_"] :is(img, [class*="avatar_"]) {
     border-radius: 0 !important;
 }
 
-[class*="peopleListItem_"] [class*="actions_"] {
+:where(main) [class*="peopleListItem_"] [class*="actions_"] {
     margin-left: auto !important;
 }
 
-[class*="peopleListItem_"] [class*="actionButton_"] {
+:where(main) [class*="peopleListItem_"] [class*="actionButton_"] {
     background: none !important;
     border-radius: 0 !important;
 }
@@ -2880,18 +2931,18 @@ h2[class*="sectionTitle_"][class*="container_"] {
     border-left: 1px solid var(--gs-line) !important;
 }
 
-[class*="nowPlayingColumn_"] * {
+:where(main) [class*="nowPlayingColumn_"] * {
     border-radius: 0 !important;
 }
 
-[class*="nowPlayingColumn_"] foreignObject {
+:where(main) [class*="nowPlayingColumn_"] foreignObject {
     mask: none !important;
     -webkit-mask: none !important;
 }
 
 [class*="nowPlayingScroller_"] > :is(h1, h2, h3),
 [class*="nowPlayingScroller_"] > * > :is(h1, h2, h3):first-child,
-[class*="nowPlayingColumn_"] [class*="header_"]:is(h1, h2, h3) {
+:where(main) [class*="nowPlayingColumn_"] [class*="header_"]:is(h1, h2, h3) {
     background: var(--gs-header) !important;
     border: 1px solid var(--gs-line);
     border-bottom-color: var(--gs-lime);
@@ -2901,28 +2952,28 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding: 6px 8px !important;
 }
 
-[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) {
+:where(main) [class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) {
     background: var(--gs-panel) !important;
     border: 1px solid var(--gs-line) !important;
     box-shadow: none !important;
     margin-bottom: 6px !important;
 }
 
-[class*="nowPlayingColumn_"] [class*="itemCard_"]:hover {
+:where(main) [class*="nowPlayingColumn_"] [class*="itemCard_"]:hover {
     background: var(--gs-hover) !important;
 }
 
-[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(h1, h2, h3, [class*="emptyHeader_"]) {
+:where(main) [class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(h1, h2, h3, [class*="emptyHeader_"]) {
     color: #ccc !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(p, [data-text-variant^="text"], [class*="emptyText_"]) {
+:where(main) [class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(p, [data-text-variant^="text"], [class*="emptyText_"]) {
     font: 400 10px/1.5 var(--gs-font) !important;
 }
 
-[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="section_"],
-[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > * {
+:where(main) [class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="section_"],
+:where(main) [class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > * {
     background-color: var(--gs-inset) !important;
     border-color: var(--gs-line) !important;
 }
@@ -2937,14 +2988,19 @@ h2[class*="sectionTitle_"][class*="container_"] {
     overflow: visible !important;
 }
 
-[class*="pictureInPictureWindow_"] *,
 [class*="pictureInPictureVideo_"] {
     border-radius: 0 !important;
 }
 
+@scope ([class*="pictureInPictureWindow_"]) {
+    :scope * {
+        border-radius: 0 !important;
+    }
+}
+
 [class*="pictureInPictureWindow_"]::after,
 [class*="callContainer_"] [class*="tile_"]::after {
-    background: var(--gs-spectrum);
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% 100% repeat-x;
     content: "";
     height: 2px;
     left: 0;
@@ -2990,47 +3046,47 @@ h2[class*="sectionTitle_"][class*="container_"] {
  * Voice panel above your name (Voice Connected, stream row, buttons):
  * square, ruled sections, forum buttons.
  * ------------------------------------------------------------------ */
-:is([class^="panels_"], [class*=" panels_"]) *,
+:where(section):is([class^="panels_"], [class*=" panels_"]) *,
 :is([class^="panels_"], [class*=" panels_"]) {
     border-radius: 0 !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) > * {
+:where(section):is([class^="panels_"], [class*=" panels_"]) > * {
     border-top: 1px solid var(--gs-line);
 }
 
-:is([class^="panels_"], [class*=" panels_"]) foreignObject {
+:where(section):is([class^="panels_"], [class*=" panels_"]) foreignObject {
     mask: none !important;
     -webkit-mask: none !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"],
-:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"] * {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"],
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"] * {
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"],
-:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"] * {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"],
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"] * {
     color: var(--gs-lime) !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] {
     gap: 4px !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button {
     background: var(--gs-field) !important;
     border: 1px solid var(--gs-field-border) !important;
     box-shadow: none !important;
     min-height: 26px !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button:hover {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button:hover {
     background: var(--gs-hover) !important;
     border-color: var(--gs-lime) !important;
 }
 
-:is([class^="panels_"], [class*=" panels_"]) [class*="activityPanel_"] :is([class*="title_"], [class*="name_"]) {
+:where(section):is([class^="panels_"], [class*=" panels_"]) [class*="activityPanel_"] :is([class*="title_"], [class*="name_"]) {
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
@@ -3039,20 +3095,24 @@ h2[class*="sectionTitle_"][class*="container_"] {
  * loader box, no Nitro frame/decoration, square everything, forum text.
  * ------------------------------------------------------------------ */
 [class*="profileFrameContainer_"],
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) :is([class*="avatarDecoration_"], [class*="profileEffects_"]) {
+.user-profile-popout :is([class*="avatarDecoration_"], [class*="profileEffects_"]),
+.user-profile-sidebar :is([class*="avatarDecoration_"], [class*="profileEffects_"]),
+.user-profile-sidebar-redesign :is([class*="avatarDecoration_"], [class*="profileEffects_"]) {
     display: none !important;
 }
 
 .user-profile-popout,
 .user-profile-popout.custom-profile-frame {
-    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, #272726 !important;
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% var(--gs-rgb-size) repeat-x, #272726 !important;
     border: 1px solid var(--gs-line) !important;
     border-radius: 0 !important;
     box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
     filter: none !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) * {
+.user-profile-popout *,
+.user-profile-sidebar *,
+.user-profile-sidebar-redesign * {
     border-radius: 0 !important;
 }
 
@@ -3104,36 +3164,56 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* Popout: no decorative stacked card behind the menu (the "empty box") */
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="backgroundCardContainer_"] {
+.user-profile-popout [class*="backgroundCardContainer_"],
+.user-profile-sidebar [class*="backgroundCardContainer_"],
+.user-profile-sidebar-redesign [class*="backgroundCardContainer_"] {
     display: none !important;
 }
 
 /* Popout: custom status as a small forum quote box, without the thought-
    bubble dots */
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"]::before,
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"]::after,
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"]::before,
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"]::after,
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after {
+.user-profile-popout [class*="header_"] > [class*="container_"]::before,
+.user-profile-sidebar [class*="header_"] > [class*="container_"]::before,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"]::before,
+.user-profile-popout [class*="header_"] > [class*="container_"]::after,
+.user-profile-sidebar [class*="header_"] > [class*="container_"]::after,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"]::after,
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"]::before,
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"]::before,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"]::before,
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"]::after,
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"]::after,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"]::after,
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after,
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after,
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after {
     display: none !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] {
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"],
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"],
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"] {
     background: #30302f !important;
     border: 1px solid #606060 !important;
     box-shadow: none !important;
     padding: 3px 8px !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"] {
+.user-profile-popout [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"],
+.user-profile-sidebar [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"],
+.user-profile-sidebar-redesign [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"] {
     background: none !important;
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="statusText_"] {
+.user-profile-popout [class*="statusText_"],
+.user-profile-sidebar [class*="statusText_"],
+.user-profile-sidebar-redesign [class*="statusText_"] {
     color: var(--gs-text) !important;
     font: 400 11px/1.4 var(--gs-font) !important;
 }
@@ -3144,7 +3224,10 @@ h2[class*="sectionTitle_"][class*="container_"] {
     border: 0 !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign, .custom-user-profile-theme) section[class*="container_"][class*="container_"] {
+.user-profile-popout section[class*="container_"][class*="container_"],
+.user-profile-sidebar section[class*="container_"][class*="container_"],
+.user-profile-sidebar-redesign section[class*="container_"][class*="container_"],
+.custom-user-profile-theme section[class*="container_"][class*="container_"] {
     background: none !important;
     background-color: transparent !important;
     border: 0 !important;
@@ -3154,7 +3237,9 @@ h2[class*="sectionTitle_"][class*="container_"] {
  * Profile popout / side profile / profile window, third pass: the
  * hidden banner no longer leaves an empty band above the avatar.
  * ------------------------------------------------------------------ */
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] {
+.user-profile-popout > [class*="inner_"] > [class*="header_"],
+.user-profile-sidebar > [class*="inner_"] > [class*="header_"],
+.user-profile-sidebar-redesign > [class*="inner_"] > [class*="header_"] {
     align-items: flex-start !important;
     display: flex !important;
     flex-wrap: wrap;
@@ -3164,11 +3249,15 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding: 12px 12px 0 !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] > :is(svg, [class*="banner"], [class*="mask_"]) {
+.user-profile-popout > [class*="inner_"] > [class*="header_"] > :is(svg, [class*="banner"], [class*="mask_"]),
+.user-profile-sidebar > [class*="inner_"] > [class*="header_"] > :is(svg, [class*="banner"], [class*="mask_"]),
+.user-profile-sidebar-redesign > [class*="inner_"] > [class*="header_"] > :is(svg, [class*="banner"], [class*="mask_"]) {
     display: none !important;
 }
 
-:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] > :is([class*="avatar_"], [class*="container_"]) {
+.user-profile-popout > [class*="inner_"] > [class*="header_"] > :is([class*="avatar_"], [class*="container_"]),
+.user-profile-sidebar > [class*="inner_"] > [class*="header_"] > :is([class*="avatar_"], [class*="container_"]),
+.user-profile-sidebar-redesign > [class*="inner_"] > [class*="header_"] > :is([class*="avatar_"], [class*="container_"]) {
     inset: auto !important;
     margin: 0 !important;
     position: relative !important;
@@ -3211,7 +3300,10 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* One text size for the name lines in profiles */
-:is(.user-profile-modal-v2, .user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]) {
+.user-profile-modal-v2 :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]),
+.user-profile-popout :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]),
+.user-profile-sidebar :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]),
+.user-profile-sidebar-redesign :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]) {
     font: 400 11px/1.4 var(--gs-font) !important;
 }
 
@@ -3337,7 +3429,7 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* Edited posts: "Last edited (date)" on its own italic line, like the forum */
-[class*="messageContent_"] > span[class*="timestamp_"] {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] {
     display: block !important;
     height: auto !important;
     margin: 8px 0 0 !important;
@@ -3346,17 +3438,17 @@ h2[class*="sectionTitle_"][class*="container_"] {
     width: auto !important;
 }
 
-[class*="messageContent_"] > span[class*="timestamp_"] > time > [class*="edited_"] {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] > time > [class*="edited_"] {
     display: none !important;
 }
 
-[class*="messageContent_"] > span[class*="timestamp_"] > time::before {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] > time::before {
     color: var(--gs-text) !important;
     content: "Last edited";
     font: italic 400 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="messageContent_"] > span[class*="timestamp_"] > time[aria-label]::before {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] > time[aria-label]::before {
     content: "Last edited (" attr(aria-label) ")";
 }
 
@@ -3409,10 +3501,12 @@ h2[class*="sectionTitle_"][class*="container_"] {
     text-transform: none !important;
 }
 
-[class*="standardSidebarView_"] [class*="side_"] > [class*="header_"] * {
-    color: inherit !important;
-    font: inherit !important;
-    text-transform: none !important;
+@scope ([class*="standardSidebarView_"] [class*="side_"] > [class*="header_"]) {
+    :scope * {
+        color: inherit !important;
+        font: inherit !important;
+        text-transform: none !important;
+    }
 }
 
 /* Menu entries: bold blue links, the current one in plain text colour */
@@ -3425,8 +3519,10 @@ h2[class*="sectionTitle_"][class*="container_"] {
     padding: 3px 12px !important;
 }
 
-[class*="standardSidebarView_"] [class*="side_"] > [class*="item_"] * {
-    font: inherit !important;
+@scope ([class*="standardSidebarView_"] [class*="side_"] > [class*="item_"]) {
+    :scope * {
+        font: inherit !important;
+    }
 }
 
 [class*="standardSidebarView_"] [class*="side_"] > [class*="item_"]:hover {
@@ -3681,10 +3777,16 @@ h2[class*="sectionTitle_"][class*="container_"] {
     font: 700 13px/1.4 var(--gs-font) !important;
 }
 
-[class*="callContainer_"] [class*="participantsRow_"],
-[class*="callContainer_"] [class*="participantsRow_"] * {
+[class*="callContainer_"] [class*="participantsRow_"] {
     color: var(--gs-muted) !important;
     font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+@scope ([class*="callContainer_"] [class*="participantsRow_"]) {
+    :scope * {
+        color: var(--gs-muted) !important;
+        font: 400 11px/1.4 var(--gs-font) !important;
+    }
 }
 
 [class*="callContainer_"] [class*="joinButton_"] button,
@@ -3710,11 +3812,11 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* Edited line, real structure: timestamp_ > span > time[datetime] > edited_ */
-[class*="messageContent_"] > span[class*="timestamp_"] time > [class*="edited_"] {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] time > [class*="edited_"] {
     display: none !important;
 }
 
-[class*="messageContent_"] > span[class*="timestamp_"] time::before {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] time::before {
     color: var(--gs-text) !important;
     content: "Last edited";
     font: italic 400 11px/1.4 var(--gs-font) !important;
@@ -3751,7 +3853,7 @@ h2[class*="sectionTitle_"][class*="container_"] {
 }
 
 /* With the GameSenseGroups plugin: forum wording, "Last edited by name (date)" */
-[class*="messageContent_"] > span[class*="timestamp_"] time[datetime]::before {
+:where(ol) [class*="messageContent_"] > span[class*="timestamp_"] time[datetime]::before {
     content: var(--gs-edited-text, "Last edited (" attr(datetime) ")");
 }
 
@@ -3771,27 +3873,27 @@ article[class*="embedFull_"],
     box-shadow: none !important;
 }
 
-[class*="embedFull_"] :is([class*="embedProvider_"], [class*="embedFooterText_"], [class*="embedFooter_"]) {
+:where(article)[class*="embedFull_"] :is([class*="embedProvider_"], [class*="embedFooterText_"], [class*="embedFooter_"]) {
     color: var(--gs-muted) !important;
     font: 400 10px/1.4 var(--gs-font) !important;
 }
 
-[class*="embedFull_"] :is([class*="embedAuthorName_"], [class*="embedFieldName_"]) {
+:where(article)[class*="embedFull_"] :is([class*="embedAuthorName_"], [class*="embedFieldName_"]) {
     color: var(--gs-strong) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="embedFull_"] :is([class*="embedTitle_"], [class*="embedTitleLink_"]) {
+:where(article)[class*="embedFull_"] :is([class*="embedTitle_"], [class*="embedTitleLink_"]) {
     color: var(--gs-link) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="embedFull_"] :is([class*="embedDescription_"], [class*="embedFieldValue_"]) {
+:where(article)[class*="embedFull_"] :is([class*="embedDescription_"], [class*="embedFieldValue_"]) {
     color: var(--gs-text) !important;
     font: 400 11px/1.4545 var(--gs-font) !important;
 }
 
-[class*="embedFull_"] :is(img, video, [class*="embedImage_"], [class*="embedThumbnail_"], [class*="embedVideo_"], [class*="embedMedia_"], [class*="imageWrapper_"]) {
+:where(article)[class*="embedFull_"] :is(img, video, [class*="embedImage_"], [class*="embedThumbnail_"], [class*="embedVideo_"], [class*="embedMedia_"], [class*="imageWrapper_"]) {
     border-radius: 0 !important;
 }
 
@@ -3923,29 +4025,29 @@ span[class*="spoilerContent_"][aria-expanded="true"],
 }
 
 /* Reactions: small square chips, lime edge on your own */
-[class*="reactions_"] [class*="reaction_"] {
+:where(ol) [class*="reactions_"] [class*="reaction_"] {
     background: var(--gs-inset) !important;
     border: 1px solid var(--gs-line) !important;
     border-radius: 0 !important;
 }
 
-[class*="reactions_"] [class*="reaction_"]:hover {
+:where(ol) [class*="reactions_"] [class*="reaction_"]:hover {
     border-color: var(--gs-edge) !important;
 }
 
-[class*="reactions_"] [class*="reaction_"][class*="reactionMe_"],
-[class*="reactions_"] [class*="reaction_"][aria-pressed="true"],
-[class*="reactions_"] [class*="reactionMe_"] {
+:where(ol) [class*="reactions_"] [class*="reaction_"][class*="reactionMe_"],
+:where(ol) [class*="reactions_"] [class*="reaction_"][aria-pressed="true"],
+:where(ol) [class*="reactions_"] [class*="reactionMe_"] {
     background: var(--gs-selected) !important;
     border-color: var(--gs-lime) !important;
 }
 
-[class*="reactions_"] [class*="reactionCount_"] {
+:where(ol) [class*="reactions_"] [class*="reactionCount_"] {
     color: var(--gs-text) !important;
     font: 700 10px/1.4 var(--gs-font) !important;
 }
 
-[class*="reactions_"] [class*="reactionBtn_"] {
+:where(ol) [class*="reactions_"] [class*="reactionBtn_"] {
     border-radius: 0 !important;
 }
 
@@ -4058,10 +4160,16 @@ li[id^="chat-messages-"] [class*="container_"] > [class*="pollAnswers_"] {
     color: var(--gs-heading) !important;
 }
 
-[class*="replyBar_"] [class*="replyLabel_"],
-[class*="replyBar_"] [class*="replyLabel_"] * {
+[class*="replyBar_"] [class*="replyLabel_"] {
     color: var(--gs-heading) !important;
     font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+@scope ([class*="replyBar_"] [class*="replyLabel_"]) {
+    :scope * {
+        color: var(--gs-heading) !important;
+        font: 400 11px/1.4 var(--gs-font) !important;
+    }
 }
 
 [class*="replyBar_"] [class*="replyLabel_"] [class*="name_"] {
@@ -4298,9 +4406,11 @@ section[class*="positionContainer_"] > [class*="drawerSizingWrapper_"] > [class*
     color: var(--gs-strong) !important;
 }
 
-[class*="contentWrapper_"] > nav [class*="navButton_"] * {
-    color: inherit !important;
-    font: inherit !important;
+@scope ([class*="contentWrapper_"] > nav [class*="navButton_"]) {
+    :scope * {
+        color: inherit !important;
+        font: inherit !important;
+    }
 }
 
 :is([class*="emojiPicker_"], [class*="contentWrapper_"]) :is([class*="header_"], [class*="emojiPickerHeader_"]) {
@@ -4335,9 +4445,11 @@ section[class*="positionContainer_"] > [class*="drawerSizingWrapper_"] > [class*
     border-radius: 0 !important;
 }
 
-:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="inspector_"] * {
-    font-family: var(--gs-font) !important;
-    font-size: 11px !important;
+@scope (:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="inspector_"]) {
+    :scope * {
+        font-family: var(--gs-font) !important;
+        font-size: 11px !important;
+    }
 }
 
 :is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="diversitySelectorOptions_"] {
@@ -4386,10 +4498,12 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
     background: var(--gs-selected) !important;
 }
 
-[class*="layerContainer_"] [role="listbox"] :is([role="option"], [class*="option_"]) :is(div, span, strong) {
-    font-family: var(--gs-font) !important;
-    font-size: 11px !important;
-    line-height: 1.4 !important;
+@scope ([class*="layerContainer_"] [role="listbox"] :is([role="option"], [class*="option_"])) {
+    :scope :is(div, span, strong) {
+        font-family: var(--gs-font) !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+    }
 }
 
 [class*="layerContainer_"] [role="listbox"] :is(h2, h3, [role="presentation"] > [class*="header_"], [class*="header_"]) {
@@ -4400,13 +4514,13 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
 }
 
 /* Inbox */
-[class*="headerTitle_"] [class*="inboxTitle_"],
+:where(section) [class*="headerTitle_"] [class*="inboxTitle_"],
 [class*="inboxTitle_"] {
     color: var(--gs-heading) !important;
     font: 700 11px/1.4 var(--gs-font) !important;
 }
 
-[class*="headerTitle_"] [class*="inboxIcon_"] {
+:where(section) [class*="headerTitle_"] [class*="inboxIcon_"] {
     height: 14px !important;
     width: 14px !important;
 }
@@ -4433,9 +4547,11 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
     display: none !important;
 }
 
-[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"] * {
-    color: inherit !important;
-    font: 700 11px/1.4 var(--gs-font) !important;
+@scope ([class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"]) {
+    :scope * {
+        color: inherit !important;
+        font: 700 11px/1.4 var(--gs-font) !important;
+    }
 }
 
 [class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"][aria-selected="true"] {
@@ -4514,11 +4630,18 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
  * Pages: Shop, Nitro, Quests, Discovery, soundboard, stage, onboarding.
  * Their artwork stays; cards, buttons and text follow the forum.
  * ================================================================== */
-:is([class*="shop_"], [class*="shopScroll_"], [class*="shopContainer_"], [class*="questHomePage_"], [class*="questHomeScroll_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) :is(div, a, button, img, video, li, section, article) {
-    border-radius: 0 !important;
+/* Set on the page root and inherited, so nothing has to be matched per element. */
+:is([class*="shop_"], [class*="shopScroll_"], [class*="shopContainer_"], [class*="questHomePage_"], [class*="questHomeScroll_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) {
+    --radius-xs: 0 !important;
+    --radius-sm: 0 !important;
+    --radius-md: 0 !important;
+    --radius-lg: 0 !important;
+    --radius-xl: 0 !important;
+    --radius-xxl: 0 !important;
 }
 
-:is([class*="shop_"], [class*="shopScroll_"], [class*="questHomePage_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) :is(h1, h2, h3, p, span, [data-text-variant]) {
+/* Set on the page root and inherited, so nothing has to be matched per element. */
+:is([class*="shop_"], [class*="shopScroll_"], [class*="questHomePage_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) {
     font-family: var(--gs-font) !important;
     letter-spacing: 0 !important;
 }
@@ -4583,8 +4706,10 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
     border-radius: 0 !important;
 }
 
-:is([class*="channelBrowser_"], [class*="onboardingContainer_"]) :is(h1, h2, h3, div, span) {
+/* Set on the page root and inherited, so nothing has to be matched per element. */
+:is([class*="channelBrowser_"], [class*="onboardingContainer_"]) {
     font-family: var(--gs-font) !important;
+    letter-spacing: 0 !important;
 }
 
 [class*="discoveryHeader_"] {
@@ -4603,11 +4728,18 @@ nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
 }
 
 /* Nitro home */
-:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) :is(div, a, button, img, video, li, section, article, table) {
-    border-radius: 0 !important;
+/* Set on the page root and inherited, so nothing has to be matched per element. */
+:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) {
+    --radius-xs: 0 !important;
+    --radius-sm: 0 !important;
+    --radius-md: 0 !important;
+    --radius-lg: 0 !important;
+    --radius-xl: 0 !important;
+    --radius-xxl: 0 !important;
 }
 
-:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) :is(h1, h2, h3, p, span, [data-text-variant]) {
+/* Set on the page root and inherited, so nothing has to be matched per element. */
+:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) {
     font-family: var(--gs-font) !important;
     letter-spacing: 0 !important;
 }
@@ -4876,14 +5008,18 @@ li[id^="chat-messages-"] > [class*="isSystemMessage_"] > [class*="contents_"]::b
 }
 
 /* ------------------------------------------------------------------ *
- * RGB: the stripe across the top of the window slides like the menu
- * line. Only a transform is animated on one 2px element, so it runs on
- * the compositor and costs nothing while chat scrolls.
- *   --gs-rgb-speed: seconds per loop       --gs-rgb-state: paused = off
+ * RGB. The colours, speed, direction and thickness are the --gs-rgb-*
+ * variables at the top of this file.
+ *
+ * The window stripe slides with a transform, which the compositor runs
+ * on its own. The stripes on boxes move their gradient through
+ * --gs-rgb-x, a registered property that is animated per element and
+ * not inherited, so a tick restyles that one element and nothing else.
  * ------------------------------------------------------------------ */
-:root {
-    --gs-rgb-speed: 8s;
-    --gs-rgb-state: running;
+@property --gs-rgb-x {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
 }
 
 @keyframes gs-rgb {
@@ -4892,11 +5028,108 @@ li[id^="chat-messages-"] > [class*="isSystemMessage_"] > [class*="contents_"]::b
     }
 }
 
+@keyframes gs-rgb-slide {
+    to {
+        --gs-rgb-x: 200%;
+    }
+}
+
 body::before {
-    animation: gs-rgb var(--gs-rgb-speed) linear infinite;
+    animation: gs-rgb var(--gs-rgb-speed) linear infinite var(--gs-rgb-direction);
     animation-play-state: var(--gs-rgb-state);
-    background: linear-gradient(90deg, #1e5799, #f300ff 12.5%, #e0ff00 25%, #f300ff 37.5%, #1e5799 50%, #f300ff 62.5%, #e0ff00 75%, #f300ff 87.5%, #1e5799);
+    background: var(--gs-spectrum-loop) 0 0 / 50% 100% repeat-x;
+    display: block !important;
+    height: var(--gs-rgb-size);
     inset: 0 auto auto 0;
+    opacity: 1 !important;
+    visibility: visible !important;
     width: 200%;
     will-change: transform;
+    z-index: 2147483647;
+}
+
+form[class*="authBox_"]::before,
+[class*="tipTitle_"]::before,
+[class*="incomingCall_"],
+[class*="pictureInPictureWindow_"]::after,
+[class*="callContainer_"] [class*="tile_"]::after {
+    animation: gs-rgb-slide var(--gs-rgb-speed) linear infinite var(--gs-rgb-direction);
+    animation-play-state: var(--gs-rgb-state);
+}
+
+/* These two also keep their opening fade. */
+[class*="outerContainer_"] > [class*="container_"][class*="padding-size-"],
+.user-profile-popout {
+    animation: gs-open 0.14s ease-out, gs-rgb-slide var(--gs-rgb-speed) linear infinite var(--gs-rgb-direction);
+    animation-play-state: running, var(--gs-rgb-state);
+}
+
+/* A role icon and a server tag share the row under the post info:
+ * the icon sits first and the tag moves over to make room. */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="hasRoleIcon_"] > span > [class*="chipletContainerInner_"] {
+    margin-left: 22px !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Incoming call popup (current markup): loader box with the spectrum
+ * line, square avatar, flat square buttons.
+ * ------------------------------------------------------------------ */
+[class*="root_"][class*="elevationHigh_"] {
+    animation: gs-rgb-slide var(--gs-rgb-speed) linear infinite var(--gs-rgb-direction);
+    animation-play-state: var(--gs-rgb-state);
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% var(--gs-rgb-size) repeat-x, var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
+    font-family: var(--gs-font) !important;
+}
+
+[class*="mainChannelInfo_"] [class*="title_"] {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.5 var(--gs-font) !important;
+}
+
+[class*="mainChannelInfo_"] [class*="subtitle_"] {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.5 var(--gs-font) !important;
+}
+
+[class*="ringingIncoming_"] [class*="callAvatarMask_"] foreignObject {
+    mask: none !important;
+}
+
+[class*="ringingIncoming_"] [class*="voiceAvatar_"] {
+    border: 1px solid var(--gs-line);
+    border-radius: 0 !important;
+    box-sizing: border-box;
+}
+
+[class*="ringingIncoming_"] [class*="border_"] {
+    display: none !important;
+}
+
+[class*="actions_"] > [class*="actionButton_"] > div > button {
+    border: 1px solid #0c0c0c !important;
+    border-radius: 0 !important;
+    box-shadow: inset 0 0 0 1px #ffffff14 !important;
+}
+
+[class*="actions_"] > [class*="actionButton_"] > div > button[class*="join_"] {
+    background: #6a8a1c !important;
+}
+
+[class*="actions_"] > [class*="actionButton_"] > div > button[class*="disconnect_"] {
+    background: #8a2a2a !important;
+}
+
+[class*="actions_"] > [class*="actionButton_"] > div > button:hover {
+    filter: brightness(1.15);
+}
+
+[class*="previewButton_"] > button {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    border-radius: 0 !important;
+    color: var(--gs-text) !important;
+    font: 400 11px/1.5 var(--gs-font) !important;
 }
