@@ -2,7 +2,7 @@
  * @name GameSense Forum
  * @author GameSense Forum theme contributors
  * @description A compact, forum-inspired dark theme for Discord. Companion to the GameSense Forum Steam theme: same palette, spectrum stripe, lime actions, blue links and purple notifications.
- * @version 1.4.0
+ * @version 1.5.0
  */
 
 /* ------------------------------------------------------------------ *
@@ -250,9 +250,7 @@
 body::before {
     content: "";
     position: fixed;
-    inset: 0 0 auto 0;
     height: 2px;
-    background: var(--gs-spectrum);
     z-index: 10000;
     pointer-events: none;
 }
@@ -4875,4 +4873,30 @@ li[id^="chat-messages-"][data-gs-info$="-0"] > [class*="groupStart_"]:not([class
 /* System lines (calls, joins, pins) carry no group title. */
 li[id^="chat-messages-"] > [class*="isSystemMessage_"] > [class*="contents_"]::before {
     content: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * RGB: the stripe across the top of the window slides like the menu
+ * line. Only a transform is animated on one 2px element, so it runs on
+ * the compositor and costs nothing while chat scrolls.
+ *   --gs-rgb-speed: seconds per loop       --gs-rgb-state: paused = off
+ * ------------------------------------------------------------------ */
+:root {
+    --gs-rgb-speed: 8s;
+    --gs-rgb-state: running;
+}
+
+@keyframes gs-rgb {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+body::before {
+    animation: gs-rgb var(--gs-rgb-speed) linear infinite;
+    animation-play-state: var(--gs-rgb-state);
+    background: linear-gradient(90deg, #1e5799, #f300ff 12.5%, #e0ff00 25%, #f300ff 37.5%, #1e5799 50%, #f300ff 62.5%, #e0ff00 75%, #f300ff 87.5%, #1e5799);
+    inset: 0 auto auto 0;
+    width: 200%;
+    will-change: transform;
 }

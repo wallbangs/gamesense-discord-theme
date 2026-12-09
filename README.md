@@ -99,6 +99,15 @@ Every colour is a variable at the top of `GameSense-Forum.theme.css`. Change one
 --gs-post: #383837;    /* post background */
 ```
 
+### RGB stripe
+
+The stripe across the top of the window slides through the spectrum. Two more variables control it:
+
+```css
+--gs-rgb-speed: 8s;       /* seconds per loop, lower is faster */
+--gs-rgb-state: running;  /* set to paused to turn the motion off */
+```
+
 ## Extras
 
 `vencord-switch.ps1` switches between stock Discord and Vencord without uninstalling anything:
@@ -112,7 +121,7 @@ powershell -ExecutionPolicy Bypass -File vencord-switch.ps1 on
 
 - **Terms of Service.** Client mods such as Vencord are against Discord's Terms of Service. Use this at your own risk.
 - **Not official.** This is a fan project. It is not affiliated with GameSense or Discord.
-- **Performance.** The theme uses no `:has()` selectors and no blur, and the plugin adds each name colour or date once instead of rebuilding styles while you scroll.
+- **Performance.** The theme uses no `:has()` selectors and no blur, the RGB stripe animates a single 2px element, and the plugin adds each name colour or date once instead of rebuilding styles while you scroll.
 - **Discord updates.** Discord renames parts of its interface from time to time, which can leave a panel unstyled until the theme is updated.
 - **Less tested.** The incoming-call popup, stage channels, the soundboard and Server Discovery are styled but have seen little testing.
 
