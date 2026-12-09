@@ -1,0 +1,84 @@
+/* GameSense loader look for Discord's start-up splash window (300 x 300).
+   Loaded by splash-hook.js each time Discord starts; edit and restart Discord. */
+
+/* The window is taller than Discord's fixed 300px body, so fill it */
+html,
+body {
+    background: #252524 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body {
+    border: 1px solid #0c0c0c;
+}
+
+/* Inner panel with the spectrum line across its top edge */
+#splash {
+    inset: 5px !important;
+    padding: 0 !important;
+    background: #151514 !important;
+    border: 1px solid #353534;
+}
+
+#splash::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    height: 2px;
+    background: linear-gradient(90deg, #1e5799, #f300ff 50%, #e0ff00);
+}
+
+/* No mascot animation, no quote line: just the status text */
+.splash-inner img,
+.splash-inner video,
+.splash-inner .splash-text > span:not(.splash-status) {
+    display: none !important;
+}
+
+.splash-inner .splash-text {
+    top: 0 !important;
+}
+
+.splash-inner .splash-text > span.splash-status {
+    color: #6e6e6a !important;
+    font: 400 11px Verdana, Helvetica, Arial, sans-serif !important;
+    animation: gs-fade 1.8s ease-in-out infinite;
+}
+
+/* "Starting..." and "Checking for updates..." both read "Connecting...".
+   Download, install and failure messages keep Discord's own wording. */
+:root:not([data-gs="other"]) .splash-inner .splash-text > span.splash-status {
+    font-size: 0 !important;
+}
+
+:root:not([data-gs="other"]) .splash-inner .splash-text > span.splash-status::after {
+    content: "Connecting...";
+    font-size: 11px;
+}
+
+@keyframes gs-fade {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Update progress bar, when an update is downloading */
+.progress .progress-bar {
+    height: 4px !important;
+    border-radius: 0 !important;
+    background-color: #1c1c1b !important;
+    box-shadow: 0 0 0 1px #353534;
+}
+
+.progress .progress-bar .complete {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: #95b806 !important;
+}

@@ -1,0 +1,4878 @@
+/**
+ * @name GameSense Forum
+ * @author GameSense Forum theme contributors
+ * @description A compact, forum-inspired dark theme for Discord. Companion to the GameSense Forum Steam theme: same palette, spectrum stripe, lime actions, blue links and purple notifications.
+ * @version 1.4.0
+ */
+
+/* ------------------------------------------------------------------ *
+ * Palette. Same names and values as palette.css in the Steam theme,
+ * so editing a colour here keeps both clients in step.
+ * ------------------------------------------------------------------ */
+:root {
+    --gs-page: #151514;
+    --gs-inset: #1c1c1b;
+    --gs-panel: #252524;
+    --gs-raised: #2c2c2b;
+    --gs-header: #353534;
+    --gs-line: #353534;
+    --gs-edge: #50504d;
+    --gs-hover: #20201f;
+    --gs-selected: #33391f;
+    --gs-text: #d4d4d3;
+    --gs-strong: #ecece9;
+    --gs-muted: #a6a6a2;
+    --gs-lime: #95b806;
+    --gs-lime-hover: #a8cf07;
+    --gs-lime-active: #86a605;
+    --gs-lime-hsl: 71.8 93.7% 37.3%;
+    --gs-link: #60a0dc;
+    --gs-link-hover: #80d6ff;
+    --gs-notice: #512b7d;
+    --gs-notice-border: #8543c5;
+    --gs-notice-text: #f0e3fa;
+    --gs-notice-ink: #d9b6ff;
+    --gs-ink: #191d0b;
+    --gs-field: #212120;
+    --gs-field-border: #3e3e3d;
+    --gs-fieldset: #606060;
+    --gs-menu: #30302f;
+    --gs-heading: #bbb;
+    --gs-font: Verdana, Helvetica, Arial, sans-serif;
+    --gs-spectrum: linear-gradient(90deg, #1e5799, #f300ff 50%, #e0ff00);
+}
+
+/* ------------------------------------------------------------------ *
+ * Discord design tokens. Discord re-declares these on every element
+ * carrying a theme class, so they are overridden on the same classes.
+ * ------------------------------------------------------------------ */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.theme-light {
+    color-scheme: dark;
+    /* Type and shape */
+    --font-primary: var(--gs-font) !important;
+    --font-headline: var(--gs-font) !important;
+    --radius-xs: 2px !important;
+    --radius-sm: 2px !important;
+    --radius-md: 3px !important;
+    --radius-lg: 4px !important;
+    --radius-xl: 4px !important;
+    --radius-xxl: 4px !important;
+    /* Brand: blurple becomes lime */
+    --brand-500: var(--gs-lime) !important;
+    --brand-360: var(--gs-lime) !important;
+    --brand-500-hsl: var(--gs-lime-hsl) !important;
+    --brand-360-hsl: var(--gs-lime-hsl) !important;
+    --background-brand: var(--gs-lime) !important;
+    --text-brand: var(--gs-link) !important;
+    --icon-brand: var(--gs-lime) !important;
+    --control-brand-foreground: var(--gs-lime) !important;
+    --control-brand-foreground-new: var(--gs-lime) !important;
+    --logo-primary: var(--gs-lime) !important;
+    /* Surfaces, darkest to lightest */
+    --app-frame-background: var(--gs-panel) !important;
+    --app-frame-border: var(--gs-line) !important;
+    --background-base-lowest: var(--gs-page) !important;
+    --background-base-lower: var(--gs-inset) !important;
+    --background-base-low: var(--gs-panel) !important;
+    --background-surface-high: var(--gs-panel) !important;
+    --background-surface-higher: var(--gs-raised) !important;
+    --background-surface-highest: var(--gs-header) !important;
+    --background-secondary-alt: var(--gs-inset) !important;
+    --bg-surface-raised: var(--gs-raised) !important;
+    --home-background: var(--gs-page) !important;
+    --chat-background: var(--gs-inset) !important;
+    --chat-background-default: var(--gs-inset) !important;
+    --channeltextarea-background: var(--gs-panel) !important;
+    --panel-bg: var(--gs-panel) !important;
+    --modal-background: var(--gs-panel) !important;
+    --modal-footer-background: var(--gs-inset) !important;
+    --card-background-default: var(--gs-panel) !important;
+    --card-border-default: var(--gs-line) !important;
+    --embed-background: var(--gs-panel) !important;
+    --embed-background-alternate: var(--gs-inset) !important;
+    --background-code: var(--gs-page) !important;
+    --background-accent: var(--gs-edge) !important;
+    /* Translucent state layers */
+    --background-mod-muted: #ffffff08 !important;
+    --background-mod-subtle: #ffffff0d !important;
+    --background-mod-normal: #ffffff14 !important;
+    --background-mod-strong: #ffffff1f !important;
+    --message-background-hover: var(--gs-hover) !important;
+    --interactive-background-hover: var(--gs-hover) !important;
+    --interactive-background-active: var(--gs-selected) !important;
+    --interactive-background-selected: var(--gs-selected) !important;
+    /* Borders */
+    --border-muted: #2a2a29 !important;
+    --border-subtle: var(--gs-line) !important;
+    --border-normal: var(--gs-line) !important;
+    --border-strong: var(--gs-edge) !important;
+    --border-focus: var(--gs-lime) !important;
+    --chat-border: var(--gs-line) !important;
+    --user-profile-border: var(--gs-line) !important;
+    /* Text and icons */
+    --text-default: var(--gs-text) !important;
+    --text-strong: var(--gs-strong) !important;
+    --text-subtle: var(--gs-muted) !important;
+    --text-muted: var(--gs-muted) !important;
+    --chat-text-muted: var(--gs-muted) !important;
+    --text-link: var(--gs-link) !important;
+    --icon-link: var(--gs-link) !important;
+    --text-invert: var(--gs-ink) !important;
+    --icon-default: var(--gs-text) !important;
+    --icon-strong: var(--gs-strong) !important;
+    --icon-subtle: var(--gs-muted) !important;
+    --icon-muted: #7d7d79 !important;
+    --channels-default: var(--gs-muted) !important;
+    --channel-icon: var(--gs-muted) !important;
+    --channel-text-area-placeholder: #7d7d79 !important;
+    --interactive-text-default: var(--gs-muted) !important;
+    --interactive-text-hover: var(--gs-text) !important;
+    --interactive-text-active: var(--gs-lime) !important;
+    --interactive-icon-default: var(--gs-muted) !important;
+    --interactive-icon-hover: var(--gs-text) !important;
+    --interactive-icon-active: var(--gs-lime) !important;
+    --interactive-muted: #5f5f5c !important;
+    /* Primary (lime) and secondary (grey) buttons */
+    --control-primary-background-default: var(--gs-lime) !important;
+    --control-primary-background-hover: var(--gs-lime-hover) !important;
+    --control-primary-background-active: var(--gs-lime-active) !important;
+    --control-primary-border-default: transparent !important;
+    --control-primary-border-hover: transparent !important;
+    --control-primary-border-active: transparent !important;
+    --control-primary-text-default: var(--gs-ink) !important;
+    --control-primary-text-hover: var(--gs-ink) !important;
+    --control-primary-text-active: var(--gs-ink) !important;
+    --control-primary-icon-default: var(--gs-ink) !important;
+    --control-primary-icon-hover: var(--gs-ink) !important;
+    --control-primary-icon-active: var(--gs-ink) !important;
+    --control-secondary-background-default: var(--gs-field) !important;
+    --control-secondary-background-hover: #1b1b1a !important;
+    --control-secondary-background-active: #1b1b1a !important;
+    --control-secondary-border-default: var(--gs-field-border) !important;
+    --control-secondary-border-hover: #444 !important;
+    --control-secondary-border-active: #666 !important;
+    --control-secondary-text-default: #ccc !important;
+    --control-secondary-text-hover: #aaa !important;
+    --control-secondary-text-active: #aaa !important;
+    --control-secondary-icon-default: #ccc !important;
+    --control-secondary-icon-hover: #aaa !important;
+    --control-secondary-icon-active: #aaa !important;
+    /* Form controls */
+    --input-background-default: var(--gs-field) !important;
+    --input-border-default: var(--gs-field-border) !important;
+    --input-border-hover: #444 !important;
+    --input-border-active: #666 !important;
+    --input-text-default: var(--gs-text) !important;
+    --input-placeholder-text-default: #7d7d79 !important;
+    --checkbox-background-selected-default: var(--gs-lime) !important;
+    --checkbox-background-selected-hover: var(--gs-lime-hover) !important;
+    --checkbox-border-selected-default: var(--gs-lime) !important;
+    --checkbox-border-selected-hover: var(--gs-lime-hover) !important;
+    --checkbox-icon-active: var(--gs-ink) !important;
+    --radio-background-selected-default: var(--gs-lime) !important;
+    --radio-background-selected-hover: var(--gs-lime-hover) !important;
+    --radio-border-selected-default: var(--gs-lime) !important;
+    --radio-border-selected-hover: var(--gs-lime-hover) !important;
+    --switch-background-default: var(--gs-header) !important;
+    --switch-background-hover: var(--gs-edge) !important;
+    --switch-background-selected-default: var(--gs-lime) !important;
+    --switch-background-selected-hover: var(--gs-lime-hover) !important;
+    --switch-border-selected-default: var(--gs-lime) !important;
+    --switch-border-selected-hover: var(--gs-lime-hover) !important;
+    --slider-indicator-background: var(--gs-lime) !important;
+    --slider-track-background: var(--gs-header) !important;
+    --progressbar-indicator-background: var(--gs-lime) !important;
+    --progressbar-track-background: var(--gs-header) !important;
+    --tabs-indicator-default: var(--gs-lime) !important;
+    /* Online is lime, like installed games in the Library list */
+    --status-online: var(--gs-lime) !important;
+    --status-positive: var(--gs-lime) !important;
+    --status-positive-background: var(--gs-lime) !important;
+    --status-positive-text: var(--gs-ink) !important;
+    --icon-status-online: var(--gs-lime) !important;
+    --text-status-online: var(--gs-lime) !important;
+    --status-speaking: var(--gs-lime) !important;
+    --icon-voice-speaking: var(--gs-lime) !important;
+    --text-voice-speaking: var(--gs-lime) !important;
+    --icon-voice-connected: var(--gs-lime) !important;
+    --text-voice-connected: var(--gs-lime) !important;
+    --text-feedback-positive: var(--gs-lime) !important;
+    --icon-feedback-positive: var(--gs-lime) !important;
+    /* Mentions, unread badges and notifications are purple */
+    --mention-background: #8543c54d !important;
+    --mention-foreground: var(--gs-notice-text) !important;
+    --message-mentioned-background-default: #8543c51f !important;
+    --message-mentioned-background-hover: #8543c52e !important;
+    --message-highlight-background-default: #8543c51f !important;
+    --message-highlight-background-hover: #8543c52e !important;
+    --keyword-highlight-background: #8543c54d !important;
+    --badge-notification-background: var(--gs-notice-border) !important;
+    --badge-notification-border: var(--gs-notice-border) !important;
+    --badge-notification-text: var(--gs-notice-text) !important;
+    --background-feedback-notification: var(--gs-notice-border) !important;
+    --icon-feedback-notification: var(--gs-notice-text) !important;
+    /* Reactions */
+    --reaction-background-default: var(--gs-panel) !important;
+    --reaction-background-hover: var(--gs-header) !important;
+    --reaction-border-default: var(--gs-line) !important;
+    --reaction-border-hover: var(--gs-edge) !important;
+    --reaction-background-reacted-default: var(--gs-selected) !important;
+    --reaction-background-reacted-hover: var(--gs-selected) !important;
+    --reaction-border-reacted-default: var(--gs-lime) !important;
+    --reaction-text-reacted-default: var(--gs-lime) !important;
+    /* Scrollbars and thread lines */
+    --scrollbar-auto-thumb: var(--gs-edge) !important;
+    --scrollbar-auto-track: transparent !important;
+    --scrollbar-thin-thumb: var(--gs-edge) !important;
+    --scrollbar-thin-track: transparent !important;
+    --scrollbar-auto-scrollbar-color-thumb: var(--gs-edge) !important;
+    --scrollbar-auto-scrollbar-color-track: transparent !important;
+    --spine-default: var(--gs-edge) !important;
+    --thread-channel-spine: var(--gs-edge) !important;
+    /* Profiles */
+    --user-profile-toolbar-background: var(--gs-panel) !important;
+    --user-profile-toolbar-border: var(--gs-line) !important;
+    --user-profile-note-background-focus: var(--gs-inset) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Structure. Discord's class names end in a build hash, so these
+ * match on the stable part of the name. A rule that stops matching
+ * after a Discord update is simply ignored; the tokens above carry
+ * the colours on their own.
+ * ------------------------------------------------------------------ */
+
+/* Spectrum stripe across the top of the window */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: var(--gs-spectrum);
+    z-index: 10000;
+    pointer-events: none;
+}
+
+::selection {
+    background-color: var(--gs-selected) !important;
+    color: var(--gs-text) !important;
+    text-shadow: none;
+}
+
+a:hover {
+    color: var(--gs-link-hover);
+}
+
+/* Forum-style section headers: grey bar with a lime rule underneath */
+section[class*="title_"],
+[class*="sidebarList_"] header,
+[class*="privateChannels_"] [class*="searchBar_"],
+[class*="members_"] [class*="membersGroup_"] {
+    background: var(--gs-header) !important;
+    box-shadow: inset 0 -2px var(--gs-lime) !important;
+}
+
+[class*="members_"] [class*="membersGroup_"] {
+    font-weight: 700;
+}
+
+/* Account panel under the channel list */
+:is([class^="panels_"], [class*=" panels_"]) {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-top: 2px solid var(--gs-lime) !important;
+    border-radius: 2px !important;
+}
+
+/* Server rail: lime pill and square-ish icons */
+[class*="listItem_"] [class*="pill_"] > span {
+    background-color: var(--gs-lime) !important;
+    border-radius: 0 2px 2px 0 !important;
+}
+
+[class*="guildSeparator_"] {
+    background-color: var(--gs-line) !important;
+}
+
+/* Channel list rows */
+[class*="privateChannels_"] [class*="selected_"] [class*="name_"] {
+    color: var(--gs-lime) !important;
+}
+
+/* Message box */
+
+:is([class^="channelTextArea_"], [class*=" channelTextArea_"]):focus-within [class*="scrollableContainer_"] {
+    border-color: var(--gs-lime);
+}
+
+/* Pop-up menus, pickers and tooltips */
+:is([class^="menu_"], [class*=" menu_"]),
+[class*="autocomplete_"],
+[class*="contentWrapper_"][class*="positionLayer_"],
+[role="dialog"] > [class*="drawerSizingWrapper_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-top-color: var(--gs-lime) !important;
+    border-radius: 2px !important;
+    box-shadow: 0 6px 18px #0008 !important;
+}
+
+:is([class^="menu_"], [class*=" menu_"]) [class*="focused_"] {
+    background-color: var(--gs-selected) !important;
+    color: var(--gs-lime) !important;
+    border-radius: 2px !important;
+}
+
+[class*="tooltipPrimary_"] {
+    background-color: var(--gs-header) !important;
+    color: var(--gs-text) !important;
+    box-shadow: inset 0 0 0 1px var(--gs-edge) !important;
+}
+
+/* Lime surfaces need dark ink where Discord hard-codes white */
+[class*="newMessagesBar_"],
+[class*="newMessagesBar_"] button,
+[class*="jumpToPresentBar_"] button,
+[class*="unreadMentionsBar_"] [class*="text_"] {
+    color: var(--gs-ink) !important;
+}
+
+/* The unread divider in chat and unread markers are purple */
+[class*="isUnread_"] {
+    --divider-color: var(--gs-notice-border) !important;
+}
+
+[class*="unreadPill_"] {
+    background-color: var(--gs-notice-border) !important;
+    color: var(--gs-notice-text) !important;
+}
+
+/* Modals and settings */
+:is([class^="modal_"], [class*=" modal_"]),
+[class*="rootWithShadow_"] {
+    border: 1px solid var(--gs-edge);
+    border-top-color: var(--gs-lime);
+    border-radius: 2px !important;
+}
+
+/* Embeds and code blocks read like forum quotes */
+[class*="embedFull_"] {
+    border-radius: 2px !important;
+    border-color: var(--gs-line);
+}
+
+[class*="markup_"] code {
+    border-radius: 2px !important;
+    border-color: var(--gs-line) !important;
+}
+
+[class*="markup_"] blockquote,
+[class*="blockquoteDivider_"] {
+    border-color: var(--gs-lime);
+}
+
+[class*="blockquoteDivider_"] {
+    background-color: var(--gs-lime) !important;
+}
+
+/* Text fields keep the forum's square corners */
+[class*="inputField_"] {
+    border-radius: 2px !important;
+}
+
+/* Slim square scrollbars */
+::-webkit-scrollbar-thumb {
+    border-radius: 2px !important;
+}
+
+@keyframes gs-fade {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ------------------------------------------------------------------ *
+ * Settings, laid out like the forum's profile page: a "menu" block
+ * of bold blue links on the left, a titled block on the right, and
+ * every settings group drawn as a fieldset with a blue legend.
+ * ------------------------------------------------------------------ */
+/* Settings (scoped by its <aside> menu; no :has, which was slow) */
+
+/* Left block: the menu */
+aside[class*="sidebar_"] {
+    background: var(--gs-menu) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 4px 4px 0 0;
+    padding: 0 !important;
+}
+
+aside[class*="sidebar_"] [class*="fixedContent_"] {
+    padding: 10px 12px 0 !important;
+}
+
+aside[class*="sidebar_"] [class*="fixedContent_"]::after {
+    display: none !important;
+}
+
+aside[class*="sidebar_"] [class*="navScroller_"] {
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 10px 0 12px !important;
+}
+
+aside[class*="sidebar_"] [class*="section_"] {
+    border-bottom: none !important;
+    gap: 0 !important;
+    padding: 0 !important;
+}
+
+/* Group titles become forum block headers */
+aside[class*="sidebar_"] [class*="sectionLabel_"],
+aside[class*="sidebar_"]::before {
+    background: var(--gs-header);
+    color: var(--gs-heading);
+    font: 700 11px/1.4 var(--gs-font);
+    margin-bottom: 4px;
+    padding: 6px 12px;
+}
+
+aside[class*="sidebar_"]::before {
+    content: "Profile menu";
+    margin-bottom: 0;
+}
+
+aside[class*="sidebar_"] [class*="sectionLabel_"] [class*="label_"] {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 !important;
+    text-transform: none !important;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] {
+    gap: 0 !important;
+    padding: 0 12px;
+}
+
+/* Menu entries: bold blue links, the current one in plain text colour */
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    color: var(--gs-link) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+    padding: 3px 0 !important;
+    transition: none !important;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] * {
+    font: inherit !important;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"]:hover {
+    color: var(--gs-link-hover) !important;
+    text-decoration: underline;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"][class*="active_"] {
+    color: var(--gs-text) !important;
+    text-decoration: none;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] :is(svg:not([class*="mask_"], [class*="mask_"] *), [class*="icon_"]) {
+    display: none !important;
+}
+
+/* Sub-pages of the current entry: indented, regular weight */
+aside[class*="sidebar_"] [class*="subnav_"] {
+    display: block !important;
+    padding: 0 0 4px 12px !important;
+}
+
+aside[class*="sidebar_"] [class*="subnav_"] :is([class*="track_"], [class*="thumbAnchor_"]) {
+    display: none !important;
+}
+
+aside[class*="sidebar_"] [class*="subnav_"] [class*="item_"] {
+    font-weight: 400 !important;
+}
+
+/* Right block: the page */
+aside[class*="sidebar_"] + [class*="content_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line);
+    border-radius: 4px 4px 0 0;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentHeader_"] {
+    background: var(--gs-header) !important;
+    border-bottom: none !important;
+    height: 32px !important;
+    padding-inline: 12px 4px !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentHeader_"] :is(h1, h2, [class*="breadcrumbText_"]) {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* Settings groups as fieldsets */
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="divider_"] {
+    display: none !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] {
+    border: 1px solid var(--gs-fieldset);
+}
+
+/* The group heading sits on the top border, like a legend */
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] > [class*="stack_"]:first-child {
+    background: var(--gs-panel);
+    padding: 0 6px !important;
+    width: fit-content !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] > [class*="stack_"]:first-child h2 {
+    color: var(--gs-link) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Login screen, styled after the GameSense loader: a small framed
+ * box with the spectrum line, plain fields and grey buttons.
+ * ------------------------------------------------------------------ */
+[class*="characterBackground_"] {
+    background: var(--gs-page) !important;
+}
+
+[class*="characterBackground_"] > :is(img, svg, canvas, video) {
+    display: none !important;
+}
+
+form[class*="authBox_"] {
+    --control-primary-background-default: var(--gs-panel) !important;
+    --control-primary-background-hover: var(--gs-raised) !important;
+    --control-primary-background-active: var(--gs-inset) !important;
+    --control-primary-border-default: var(--gs-field-border) !important;
+    --control-primary-border-hover: #444 !important;
+    --control-primary-border-active: #666 !important;
+    --control-primary-text-default: var(--gs-text) !important;
+    --control-primary-text-hover: var(--gs-strong) !important;
+    --control-primary-text-active: var(--gs-strong) !important;
+    background: var(--gs-page) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 5px var(--gs-panel), 0 0 0 6px #0c0c0c !important;
+    box-sizing: border-box;
+    padding: 30px 34px 24px !important;
+    position: relative;
+}
+
+form[class*="authBox_"]::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    height: 2px;
+    background: var(--gs-spectrum);
+}
+
+/* The loader has no greeting, logo or QR panel */
+form[class*="authBox_"] [class*="discordLogo_"],
+form[class*="authBox_"] [class*="mainLoginContainer_"] > [class*="header_"] {
+    display: none !important;
+}
+
+form[class*="authBox_"] [class*="centeringWrapper_"] {
+    min-height: 0 !important;
+}
+
+form[class*="authBox_"] [class*="mainLoginContainer_"] {
+    width: 100% !important;
+}
+
+form[class*="authBox_"] [class*="mainLoginContainer_"] > [class*="block_"] {
+    margin-top: 0 !important;
+}
+
+form[class*="authBox_"] label,
+form[class*="authBox_"] [class*="needAccount_"],
+form[class*="authBox_"] [class*="textButton_"] span {
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+form[class*="authBox_"] label {
+    color: #7d7d79 !important;
+}
+
+form[class*="authBox_"] input {
+    font: 400 12px/1.4 var(--gs-font) !important;
+    caret-color: var(--gs-lime);
+}
+
+form[class*="authBox_"] button[type="submit"] {
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 28px !important;
+    height: 28px !important;
+}
+
+form[class*="authBox_"] button[type="submit"] * {
+    font: inherit !important;
+    min-height: 0 !important;
+}
+
+form[class*="authBox_"] button[type="submit"] [class*="buttonChildrenWrapper_"] {
+    padding-block: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * In-app loading screen (after the splash window): no mascot and no
+ * tips, just "Connecting..." fading in and out inside the loader frame.
+ * ------------------------------------------------------------------ */
+[class*="tipTitle_"] {
+    align-items: center;
+    background: var(--gs-page) !important;
+    border: 1px solid var(--gs-line);
+    box-shadow: 0 0 0 5px var(--gs-panel), 0 0 0 6px #0c0c0c, 0 0 0 100vmax var(--gs-page);
+    box-sizing: border-box;
+    display: flex !important;
+    font-size: 0 !important;
+    height: 200px;
+    inset: 0;
+    justify-content: center;
+    margin: auto !important;
+    position: fixed;
+    width: 300px;
+    z-index: 10000;
+}
+
+[class*="tipTitle_"]::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    height: 2px;
+    background: var(--gs-spectrum);
+}
+
+[class*="tipTitle_"]::after {
+    animation: gs-fade 1.8s ease-in-out infinite;
+    color: #6e6e6a;
+    content: "Connecting...";
+    font: 400 11px var(--gs-font);
+}
+
+[class*="tipTitle_"] + :is([class^="tip_"], [class*=" tip_"]) {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Text size. Discord's default body text is 16px; the forum is much
+ * smaller. Change these four values to taste (the forum itself is 11px).
+ * ------------------------------------------------------------------ */
+:root {
+    --gs-size-lg: 13px;
+    --gs-size-md: 12px;
+    --gs-size-sm: 11px;
+    --gs-size-xs: 10px;
+}
+
+/* Chat messages, usernames and everything else Discord sizes in rem */
+html {
+    font-size: 75% !important;
+}
+
+[data-text-variant^="text-lg"],
+[data-text-variant^="body-lg"],
+[data-text-variant^="heading-md"] {
+    font-size: var(--gs-size-lg) !important;
+    line-height: 1.35 !important;
+}
+
+[data-text-variant^="text-md"],
+[data-text-variant^="body-md"],
+[data-text-variant^="heading-sm"] {
+    font-size: var(--gs-size-md) !important;
+    line-height: 1.35 !important;
+}
+
+[data-text-variant^="text-sm"],
+[data-text-variant^="body-sm"] {
+    font-size: var(--gs-size-sm) !important;
+    line-height: 1.35 !important;
+}
+
+[data-text-variant^="text-xs"],
+[data-text-variant^="body-xs"],
+[data-text-variant^="text-xxs"],
+[data-text-variant^="eyebrow"] {
+    font-size: var(--gs-size-xs) !important;
+    line-height: 1.35 !important;
+}
+
+[data-text-variant^="heading-xxl"] {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+}
+
+[data-text-variant^="heading-xl"] {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+}
+
+[data-text-variant^="heading-lg"] {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+}
+
+/* Lists that hard-code 16px: channels, DMs, members, friends, inputs */
+[class*="privateChannels_"] [class*="name_"],
+[class*="privateChannels_"] [class*="channel_"] a,
+[class*="members_"] [class*="name_"],
+[class*="peopleList_"] [class*="username_"],
+[class*="channelTextArea_"] [class*="textArea_"],
+[class*="searchBar_"] input,
+:is([class^="menu_"], [class*=" menu_"]) [class*="label_"] {
+    font-size: var(--gs-size-md) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Settings density, using the forum stylesheet's own measurements:
+ * 11px Verdana body, 10px legends and buttons, 4px 8px button padding,
+ * 20px form padding, 12px fieldset padding, full-width content.
+ * ------------------------------------------------------------------ */
+/* Settings (scoped by its <aside> menu; no :has, which was slow) */
+aside[class*="sidebar_"] {
+    flex-basis: 176px !important;
+}
+
+aside[class*="sidebar_"] [class*="sectionList_"] [class*="item_"] {
+    font-size: 11px !important;
+}
+
+/* The page fills the block instead of sitting in a narrow column */
+aside[class*="sidebar_"] + [class*="content_"] [class*="panel_"] {
+    box-sizing: border-box;
+    max-width: none !important;
+    padding: 20px 20px 15px !important;
+    width: 100% !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [data-text-variant] {
+    font-size: 11px !important;
+    line-height: 1.4545 !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [data-text-variant^="text-xs"],
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [data-text-variant^="body-xs"],
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [data-text-variant^="text-sm"],
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [data-text-variant^="body-sm"] {
+    font-size: 10px !important;
+}
+
+/* Fieldsets: 12px side padding, 10px legend */
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] {
+    margin: 12px 0 0;
+    padding: 0 12px 8px !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] > [class*="stack_"]:first-child {
+    margin: -7px 0 4px !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] > [class*="container_"] > [class*="stack_"]:first-child h2 {
+    font: 400 10px/12px var(--gs-font) !important;
+}
+
+/* Rows sit close together, as form lines do on the forum */
+aside[class*="sidebar_"] + [class*="content_"] [class*="categories_"] [class*="stack_"] {
+    gap: 6px !important;
+}
+
+/* Buttons and fields at forum size */
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] button[class*="button_"] {
+    border-radius: 0 !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+    min-height: 0 !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] button[class*="button_"] * {
+    font: inherit !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [class*="buttonChildrenWrapper_"] {
+    min-height: 0 !important;
+    min-width: 0 !important;
+    padding: 4px 8px !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] :is(input, textarea, select) {
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+aside[class*="sidebar_"] + [class*="content_"] [class*="contentBody_"] [class*="inputWrapper_"] {
+    border-radius: 0 !important;
+    min-height: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Chat as a forum topic. Each run of messages from one person is a
+ * forum post: a dark header strip carrying the date, the author's
+ * name and avatar in a left column, the text on the right, all on
+ * the post colour (#383837) over the page colour.
+ * Selectors use Discord's stable ids/roles (chat-messages-*, article,
+ * message-username-*) plus the message module's class stems.
+ * ------------------------------------------------------------------ */
+:root {
+    --gs-post: #383837;
+    --gs-post-head: #2a2a29;
+}
+
+[class*="chatContent_"],
+[class*="chat_"] > [class*="content_"] {
+    background: var(--gs-page) !important;
+}
+
+ol[data-list-id="chat-messages"] {
+    padding: 0 20px 0 12px;
+}
+
+/* Every message line carries the post colour and side borders */
+li[id^="chat-messages-"] > [role="article"] {
+    background: var(--gs-post) !important;
+    border-inline: 1px solid var(--gs-line);
+    margin: 0 !important;
+    padding-block: 2px !important;
+    padding-inline: calc(var(--gs-post-left) + 12px) 12px !important;
+}
+
+/* The first line of a post: gap above, header strip, room for the author */
+li[id^="chat-messages-"] > [class*="groupStart_"]:not([class*="isSystemMessage_"]) {
+    border-top: 1px solid var(--gs-line);
+    margin-top: 6px !important;
+    padding-top: 34px !important;
+}
+
+/* The last line of a post closes the box */
+li[id^="chat-messages-"]:last-child > [role="article"] {
+    border-bottom: 1px solid var(--gs-line);
+    padding-bottom: 8px !important;
+}
+
+/* Header strip: the post date, bold, like the forum's post h2 */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="timestamp_"] {
+    background: var(--gs-post-head);
+    border-bottom: 1px solid var(--gs-line);
+    box-sizing: border-box;
+    color: var(--gs-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    inset: 0 0 auto 0;
+    margin: 0 !important;
+    position: absolute;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="timestamp_"] time {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+/* Author column: name in forum blue, square avatar underneath */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 {
+    position: static !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] {
+    margin: 0 !important;
+    max-width: calc(var(--gs-post-left) - 8px);
+    position: absolute;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+li[id^="chat-messages-"] [class*="headerText_"] [class*="username_"] {
+    color: var(--gs-link) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+}
+
+li[id^="chat-messages-"] [class*="headerText_"] [class*="username_"]:hover {
+    color: var(--gs-link-hover) !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :is(img[class*="avatar_"], [class*="avatar_"]:not(img)) {
+    border-radius: 0 !important;
+    margin: 0 !important;
+    z-index: 1;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :is(img[class*="avatar_"], [class*="avatar_"]:not(img)),
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="avatar_"] img {
+    border-radius: 0 !important;
+}
+
+/* Post text at forum size */
+li[id^="chat-messages-"] [id^="message-content-"] {
+    color: var(--gs-text);
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+/* Hover-only timestamps on follow-up lines would sit in the author column */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="timestamp_"] {
+    font-size: 9px !important;
+}
+
+/* Quotes and code as forum quote/code boxes */
+li[id^="chat-messages-"] [class*="markup_"] blockquote,
+li[id^="chat-messages-"] [class*="markup_"] pre code {
+    background: var(--gs-menu) !important;
+    border: 1px solid var(--gs-fieldset) !important;
+    border-radius: 0 !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] {
+    background: var(--gs-menu);
+    border: 1px solid var(--gs-fieldset);
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"]::before {
+    display: none !important;
+}
+
+/* The reply box is the forum's "Quick reply" form */
+:is([class^="channelTextArea_"], [class*=" channelTextArea_"]) [class*="scrollableContainer_"] {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    border-radius: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Friends as the forum index table: grey column header with the lime
+ * rule, flat rows split by 1px lines, a status square at the left of
+ * each row and a darker cell on the right.
+ * ------------------------------------------------------------------ */
+[class*="peopleColumn_"] {
+    background: var(--gs-page) !important;
+}
+
+[class*="peopleList_"] {
+    background: var(--gs-panel);
+}
+
+[class*="peopleColumn_"] [class*="sectionTitle_"] {
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-bottom: 2px solid var(--gs-lime);
+    margin: 8px 20px 0 12px !important;
+    padding: 4px 6px !important;
+}
+
+[class*="peopleColumn_"] [class*="sectionTitle_"] * {
+    color: #777 !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+[class*="peopleListItem_"] {
+    background: var(--gs-panel) !important;
+    border: solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    border-width: 1px 1px 0 !important;
+    margin-inline: 12px 20px !important;
+    padding: 4px 6px 4px 28px !important;
+    transition: none !important;
+}
+
+[class*="peopleListItem_"]:hover,
+[class*="peopleListItem_"][class*="active_"] {
+    background: var(--gs-hover) !important;
+}
+
+[class*="peopleListItem_"] + [class*="divider_"],
+[class*="peopleList_"] [class*="divider_"] {
+    display: none !important;
+}
+
+/* The forum's little status square in front of every row */
+[class*="peopleListItem_"]::before {
+    border: 4px solid var(--gs-lime);
+    border-radius: 2px;
+    content: "";
+    left: 10px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+[class*="peopleListItem_"] [class*="username_"],
+[class*="peopleListItem_"] [class*="username_"] * {
+    color: #ccc !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="peopleListItem_"]:hover [class*="username_"],
+[class*="peopleListItem_"]:hover [class*="username_"] * {
+    color: #b4e61e !important;
+}
+
+[class*="peopleListItem_"] [class*="subtext_"],
+[class*="peopleListItem_"] [class*="subtext_"] * {
+    font-size: 10px !important;
+}
+
+/* Right-hand cell, like the Topics / Posts columns */
+[class*="peopleListItem_"] [class*="actions_"] {
+    align-self: stretch;
+    background: var(--gs-menu);
+    border-left: 1px solid var(--gs-line);
+    margin: -4px -6px -4px 6px !important;
+    padding: 0 10px;
+}
+
+/* Friends tab strip as the board menu: plain links on the grey bar */
+[class*="tabBar_"] > [class*="item_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+    padding-inline: 0 !important;
+    margin-inline: 0 12px !important;
+}
+
+[class*="tabBar_"] > [class*="item_"]:hover {
+    text-decoration: underline;
+}
+
+[class*="tabBar_"] > [class*="item_"][class*="selected_"] {
+    color: var(--gs-lime) !important;
+}
+
+[class*="tabBar_"] > [class*="item_"][class*="addFriend_"] {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border);
+    color: #ccc !important;
+    font-size: 10px !important;
+    padding: 2px 8px !important;
+}
+
+/* Active Now cards as plain forum blocks */
+[class*="nowPlayingColumn_"] {
+    background: var(--gs-page) !important;
+}
+
+[class*="nowPlayingScroller_"] [class*="container_"],
+[class*="nowPlayingScroller_"] [class*="outer_"] {
+    border-radius: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * "Add Account" and other in-app sign-in dialogs: same loader look
+ * as the logged-out login screen.
+ * ------------------------------------------------------------------ */
+
+[role="dialog"] [class*="mainLoginContainer_"],
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) form {
+    background: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] > [class*="header_"] {
+    display: none !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] {
+    width: 100% !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) :is(h1, h2, [data-text-variant^="heading"]) {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) label {
+    color: #7d7d79 !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) input {
+    caret-color: var(--gs-lime);
+    font: 400 12px/1.4 var(--gs-font) !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) button[class*="button_"] {
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 26px !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) button[class*="button_"] * {
+    font: inherit !important;
+    min-height: 0 !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) button [class*="buttonChildrenWrapper_"] {
+    padding-block: 3px !important;
+}
+
+/* Short posts still need room for the author column (name, avatar, tag).
+   The last line of a post that is 1-7 lines long makes up the missing height. */
+
+/* Avatar frames would cover the author name */
+li[id^="chat-messages-"] [class*="avatarDecoration_"] {
+    display: none !important;
+}
+
+/* Friends table header at forum height */
+[class*="peopleColumn_"] [class*="sectionTitle_"] {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* The dialog element is only a full-height wrapper: the loader frame goes
+   on the box inside it, and the boxes nested deeper are flattened. */
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) :is([class*="inputWrapper_"], input) {
+    background-color: var(--gs-field) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Server tags and badges: on their own line under the avatar, like the
+ * user title under a forum avatar.
+ * ------------------------------------------------------------------ */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] {
+    overflow: visible !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > [class*="username_"] {
+    display: inline-block;
+    max-width: calc(var(--gs-post-left) - 8px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]) {
+    left: 0;
+    margin: 0 !important;
+    position: absolute;
+}
+
+/* ------------------------------------------------------------------ *
+ * QR sign-in: back, to the right of the form behind a thin divider.
+ * ------------------------------------------------------------------ */
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="verticalSeparator_"] {
+    display: none !important;
+}
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="qrLogin_"] {
+    align-items: center !important;
+    border-left: 1px solid var(--gs-line);
+    box-sizing: border-box;
+    display: flex !important;
+    flex: 0 0 300px !important;
+    flex-direction: column !important;
+    margin: 0 0 0 32px !important;
+    padding: 0 0 0 32px !important;
+    text-align: center;
+    width: 300px !important;
+}
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="qrLogin_"] :is(h1, h2, [data-text-variant^="heading"]) {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="qrLogin_"] :is(p, [data-text-variant^="text"]) {
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) :is([class*="qrCodeContainer_"], [class*="qrCode_"]) {
+    background-color: #fff !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Direct messages as the forum's "Private messages" page: grey block
+ * header, "Dialogue topic" column line with the lime rule, flat rows
+ * with a blue square and a bold blue name.
+ * ------------------------------------------------------------------ */
+[class*="privateChannels_"] {
+    background: var(--gs-page) !important;
+}
+
+[class*="privateChannelsHeaderContainer_"] {
+    align-items: center;
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-bottom: 2px solid var(--gs-lime);
+    border-radius: 4px 4px 0 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    height: 48px !important;
+    margin: 0 8px !important;
+    padding: 6px 8px 0 !important;
+}
+
+[class*="privateChannelsHeaderContainer_"] > :first-child {
+    flex: 1 1 0;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+[class*="privateChannelsHeaderContainer_"] > :first-child::after {
+    color: var(--gs-heading);
+    content: "Private messages";
+    font: 700 11px/1.4 var(--gs-font);
+}
+
+[class*="privateChannelsHeaderContainer_"]::after {
+    color: #777;
+    content: "Dialogue topic";
+    flex: 0 0 100%;
+    font: 400 10px/1.4 var(--gs-font);
+    padding-bottom: 3px;
+}
+
+[class*="privateChannels_"] [class*="channel_"] {
+    border-radius: 0 !important;
+    margin-inline: 8px !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"] {
+    background: var(--gs-panel) !important;
+    border: solid var(--gs-line);
+    border-radius: 0 !important;
+    border-width: 0 1px 1px;
+    box-sizing: border-box;
+    height: 100% !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover,
+[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] {
+    background: var(--gs-hover) !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] [class*="name_"],
+[class*="privateChannels_"] [class*="channel_"] [class*="name_"] * {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover [class*="name_"],
+[class*="privateChannels_"] [class*="channel_"] > [class*="interactive_"]:hover [class*="name_"] * {
+    color: var(--gs-link-hover) !important;
+}
+
+/* The open conversation is plain text, like the forum's active menu entry */
+[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] [class*="name_"],
+[class*="privateChannels_"] [class*="channel_"] > [class*="selected_"] [class*="name_"] * {
+    color: var(--gs-text) !important;
+}
+
+[class*="privateChannels_"] [class*="channel_"] [class*="subText_"],
+[class*="privateChannels_"] [class*="channel_"] [class*="subText_"] * {
+    font-size: 10px !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Server channel list, same page: categories are block headers,
+ * channels are table rows with bold blue names.
+ * ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ *
+ * Motion: things ease in instead of popping. Short, and switched off
+ * when Windows/Discord ask for reduced motion.
+ * ------------------------------------------------------------------ */
+@keyframes gs-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+@keyframes gs-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes gs-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+/* Motion removed: it made the client lag. */
+
+/* Room for the QR panel beside the form */
+form[class*="authBox_"] {
+    max-width: calc(100vw - 40px) !important;
+    width: 880px !important;
+}
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="mainLoginContainer_"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+}
+
+:is(form[class*="authBox_"], [role="dialog"]) [class*="qrLogin_"] [class*="qrCodeContainer_"] {
+    margin-bottom: 10px !important;
+}
+
+/* The boxes inside the sign-in dialog follow its width */
+
+/* ------------------------------------------------------------------ *
+ * Chat, second pass against the forum topic page: 18em author column,
+ * large square avatar, quote boxes with "wrote:", times on the right.
+ * ------------------------------------------------------------------ */
+:root {
+    --gs-post-left: 198px;
+    --gs-avatar: 100px;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="timestamp_"] {
+    height: 28px;
+    padding: 6px 8px;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] {
+    left: 6px;
+    top: 34px;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > :is(img[class*="avatar_"], [class*="avatar_"]:not(img)) {
+    height: var(--gs-avatar) !important;
+    left: 6px !important;
+    top: 56px !important;
+    width: var(--gs-avatar) !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="avatar_"]:not(img) :is(img, svg, foreignObject) {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Tags and badges under the avatar */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]) {
+    top: calc(var(--gs-avatar) + 28px);
+}
+
+/* Hover time of follow-up lines: right edge, not over the avatar */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="timestamp_"] {
+    color: #a19e96 !important;
+    left: auto !important;
+    right: 8px !important;
+    text-align: right !important;
+    width: auto !important;
+}
+
+/* Replies are forum quote boxes: "name wrote:" over the quoted text */
+li[id^="chat-messages-"] [class*="repliedMessage_"] {
+    align-items: flex-start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px;
+    height: auto !important;
+    margin: 4px 11px 8px !important;
+    max-height: none !important;
+    padding: 8px !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] > :is(img, [class*="replyAvatar_"], [class*="replyBadge_"]) {
+    display: none !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="username_"] {
+    color: var(--gs-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    opacity: 1 !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="username_"]::after {
+    content: " wrote:";
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="repliedTextPreview_"],
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="repliedTextContent_"] {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+li[id^="chat-messages-"] :is([class*="repliedMessageClickableSpine_"], [class*="messageSpine_"]),
+li[id^="chat-messages-"] [class*="repliedMessage_"]::before,
+li[id^="chat-messages-"] [class*="repliedMessage_"]::after {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * User profile window as the forum's profile page: a "Profile" block
+ * with a grey header bar, fieldsets with blue legends, and label/value
+ * rows on the lighter #30302f strip. Nitro profile colours are ignored.
+ * ------------------------------------------------------------------ */
+.user-profile-modal-v2 {
+    --profile-gradient-primary-color: #272726 !important;
+    --profile-gradient-secondary-color: #272726 !important;
+    --profile-gradient-overlay-color: transparent !important;
+    --profile-gradient-button-color: var(--gs-field) !important;
+    --profile-gradient-modal-background-color: #272726 !important;
+    background: #272726 !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.user-profile-modal-v2::before {
+    background: var(--gs-header);
+    border-radius: 4px 4px 0 0;
+    color: var(--gs-heading);
+    content: "Profile";
+    flex: 0 0 auto;
+    font: 700 11px/1.4 var(--gs-font);
+    padding: 8px;
+}
+
+.user-profile-modal-v2 > [class*="profileContentInner_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.user-profile-modal-v2 :is([class*="scrim_"], [class*="profileBanner_"], [class*="profileHeaderBannerContainer_"] > *, [class*="profileEffects_"], [class*="avatarDecoration_"]) {
+    display: none !important;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] {
+    background: none !important;
+    box-sizing: border-box;
+    gap: 18px !important;
+    padding: 18px !important;
+}
+
+/* The two columns are the fieldsets */
+.user-profile-modal-v2 [class*="profileContentColumns_"] > * {
+    background: none !important;
+    border: 1px solid var(--gs-fieldset) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    position: relative;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] > *::before {
+    background: #272726 !important;
+    color: var(--gs-link);
+    content: "Personal" !important;
+    display: block !important;
+    font: 400 10px/1.4 var(--gs-font);
+    height: auto !important;
+    inset: -8px auto auto 12px !important;
+    opacity: 1 !important;
+    padding: 0 6px;
+    position: absolute !important;
+    width: auto !important;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] > :not(main)::before {
+    content: "User activity" !important;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] > :not(main) {
+    padding: 12px !important;
+}
+
+/* Square avatar, forum style */
+.user-profile-modal-v2 [class*="profileHeader_"] foreignObject {
+    mask: none !important;
+}
+
+.user-profile-modal-v2 [class*="profileHeader_"] :is(img, [class*="avatarStack_"]) {
+    border-radius: 0 !important;
+}
+
+.user-profile-modal-v2 [class*="profileHeader_"],
+.user-profile-modal-v2 [class*="profileBody_"] {
+    background: none !important;
+}
+
+/* Text at forum size */
+.user-profile-modal-v2 [class*="displayName_"] {
+    color: var(--gs-text) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-modal-v2 :is([data-text-variant], [class*="markup_"], input, textarea) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+.user-profile-modal-v2 [data-text-variant^="heading"] {
+    font-weight: 700 !important;
+}
+
+/* Sections ("Member Since", "Note"...) are label / value rows */
+.user-profile-modal-v2 [class*="profileBody_"] section {
+    align-items: start;
+    background: linear-gradient(90deg, transparent 13em, var(--gs-menu) 13em);
+    display: grid !important;
+    font-size: 11px;
+    gap: 0 !important;
+    grid-template-columns: 13em minmax(0, 1fr);
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.user-profile-modal-v2 [class*="profileBody_"] section > * {
+    margin: 0 !important;
+    padding: 3px !important;
+}
+
+.user-profile-modal-v2 [class*="profileBody_"] section > :first-child,
+.user-profile-modal-v2 [class*="profileBody_"] section > :first-child * {
+    color: var(--gs-text) !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+}
+
+.user-profile-modal-v2 [class*="profileBody_"] section > :only-child {
+    grid-column: 2;
+}
+
+/* Tabs are plain links with the lime rule under the active one */
+.user-profile-modal-v2 [role="tablist"] {
+    border-bottom: 1px solid var(--gs-line) !important;
+    gap: 14px !important;
+}
+
+.user-profile-modal-v2 [role="tab"] {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-modal-v2 [role="tab"][aria-selected="true"] {
+    border-bottom-color: var(--gs-lime) !important;
+    color: var(--gs-text) !important;
+}
+
+/* Mutual friends / servers / activity rows */
+.user-profile-modal-v2 [class*="listRow_"] {
+    background: var(--gs-menu) !important;
+    border-radius: 0 !important;
+    margin-bottom: 1px !important;
+    padding: 4px 6px !important;
+}
+
+.user-profile-modal-v2 [class*="listRow_"]:hover {
+    background: var(--gs-hover) !important;
+}
+
+.user-profile-modal-v2 [class*="listRow_"] [class*="listRowText_"],
+.user-profile-modal-v2 [class*="listRow_"] [class*="listRowText_"] * {
+    color: var(--gs-link) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-modal-v2 [class*="listRow_"] :is(img, [class*="icon_"], [class*="listRowCircle_"]) {
+    border-radius: 2px !important;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] > :not(main) :is([class*="card_"], [class*="container_"], [class*="activity"]) {
+    border-radius: 0 !important;
+}
+
+/* Profile buttons are forum buttons; profile popouts and the DM side
+   panel drop Nitro profile colours too. */
+.user-profile-modal-v2 {
+    --control-primary-background-default: var(--gs-field) !important;
+    --control-primary-background-hover: #1b1b1a !important;
+    --control-primary-background-active: #1b1b1a !important;
+    --control-primary-border-default: var(--gs-field-border) !important;
+    --control-primary-border-hover: #444 !important;
+    --control-primary-text-default: #ccc !important;
+    --control-primary-text-hover: #aaa !important;
+}
+
+.user-profile-modal-v2 button svg {
+    color: #ccc !important;
+}
+
+.custom-user-profile-theme:not(.user-profile-modal-v2) {
+    --profile-gradient-primary-color: var(--gs-panel) !important;
+    --profile-gradient-secondary-color: var(--gs-panel) !important;
+    --profile-gradient-overlay-color: transparent !important;
+    --profile-gradient-button-color: var(--gs-field) !important;
+    --profile-gradient-modal-background-color: var(--gs-panel) !important;
+    background: var(--gs-panel) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * DM side profile panel and profile popouts: same forum block as the
+ * profile window. Nitro colours are overridden on every element inside,
+ * because Discord sets them inline on a wrapper.
+ * ------------------------------------------------------------------ */
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout),
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is(div, main, section, header, button) {
+    --profile-gradient-primary-color: #272726 !important;
+    --profile-gradient-secondary-color: #272726 !important;
+    --profile-gradient-overlay-color: transparent !important;
+    --profile-gradient-button-color: var(--gs-field) !important;
+    --profile-gradient-modal-background-color: #272726 !important;
+    --control-primary-background-default: var(--gs-field) !important;
+    --control-primary-background-hover: #1b1b1a !important;
+    --control-primary-border-default: var(--gs-field-border) !important;
+    --control-primary-text-default: #ccc !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) {
+    background: #272726 !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([class*="inner_"], [class*="outer_"], [class*="body_"], [class*="profileBody_"], [class*="profileHeader_"], [class*="scroller_"], [class*="overlay_"], header, main, footer) {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([class*="scrim_"], [class*="profileBanner_"], [class*="banner_"], [class*="profileEffects_"], [class*="avatarDecoration_"]) {
+    background: none !important;
+    background-image: none !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="profileHeader_"] foreignObject {
+    mask: none !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="profileHeader_"] img {
+    border-radius: 0 !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="displayName_"] {
+    color: var(--gs-text) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is([data-text-variant], [class*="markup_"], input, textarea) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+/* Info sections and cards sit on the lighter strip, square */
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"]) {
+    background: var(--gs-menu) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="avatar_"] foreignObject {
+    mask: none !important;
+}
+
+:is(.user-profile-sidebar, .user-profile-sidebar-redesign, .user-profile-popout) [class*="avatar_"] img {
+    border-radius: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Details taken from the forum's index, topic list and topic pages.
+ * ------------------------------------------------------------------ */
+
+/* Index rows: forum names are bold light grey and turn lime on hover
+   (blue is for topic links); the square in front is blue only when
+   there are new posts, and the row says "[ New posts ]". */
+
+/* Discord's own unread dot is replaced by the blue square */
+
+/* Channel header as the forum breadcrumb: Index » channel */
+section[class*="title_"] [class*="titleWrapper_"] h1::before {
+    color: var(--gs-link);
+    content: "Index \00BB\00A0";
+    font-weight: 700;
+}
+
+section[class*="title_"] [class*="titleWrapper_"] h1 {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* Reactions as the forum's "Liked by" line under a post */
+li[id^="chat-messages-"] [class*="reactions_"] {
+    align-items: center;
+    border-top: 1px solid var(--gs-line);
+    margin-top: 6px !important;
+    padding-top: 5px !important;
+}
+
+li[id^="chat-messages-"] [class*="reactions_"]::before {
+    color: var(--gs-text);
+    content: "Liked by";
+    font: 700 11px/1.4 var(--gs-font);
+}
+
+li[id^="chat-messages-"] [class*="reaction_"] {
+    background: var(--gs-menu) !important;
+    border: 1px solid var(--gs-fieldset) !important;
+    border-radius: 0 !important;
+}
+
+/* Message hover toolbar as the "Report | Quote | Like" corner */
+li[id^="chat-messages-"] [class*="buttonContainer_"] [class*="wrapper_"] {
+    background: var(--gs-post-head) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Date dividers between days: plain forum line with the date in bold */
+[class*="divider_"][class*="hasContent_"] {
+    border-top-color: var(--gs-line) !important;
+}
+
+[class*="divider_"][class*="hasContent_"] [class*="content_"] {
+    background: var(--gs-page) !important;
+    color: var(--gs-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* Member list as the "Online:" block: group title bar, bold names */
+
+/* ------------------------------------------------------------------ *
+ * No separate day divider: every post header already carries its date.
+ * The red "NEW" line stays.
+ * ------------------------------------------------------------------ */
+[class*="scrollerInner_"] > [class*="divider_"][class*="hasContent_"]:not([class*="isUnread_"]) {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Member list as the forum's "Chat" shoutbox: grey title bar per group,
+ * dark inset body, one line per member - bold coloured name, a colon,
+ * then what they are doing in plain text.
+ * ------------------------------------------------------------------ */
+[class*="membersWrap_"],
+[class*="members_"] {
+    background: var(--gs-inset) !important;
+}
+
+[class*="members_"] [class*="membersGroup_"] {
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-radius: 4px 4px 0 0;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    margin: 0 6px !important;
+    padding: 0 8px !important;
+    text-transform: none !important;
+    display: flex !important;
+    align-items: center;
+}
+
+[class*="members_"] [class*="membersGroup_"] * {
+    color: inherit !important;
+    font: inherit !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+[class*="members_"] [class*="member_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    margin: 0 6px !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+[class*="members_"] [class*="member_"] > * {
+    background: none !important;
+    border-bottom: 1px solid #232322;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+    height: 100% !important;
+    padding: 0 6px !important;
+}
+
+[class*="members_"] [class*="member_"]:hover > * {
+    background: var(--gs-hover) !important;
+}
+
+/* name: activity on one line */
+[class*="members_"] [class*="member_"] [class*="content_"] {
+    align-items: baseline !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+[class*="members_"] [class*="member_"] [class*="nameAndDecorators_"] {
+    flex: 0 1 auto !important;
+    min-width: 0;
+}
+
+[class*="members_"] [class*="member_"] [class*="name_"] {
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="members_"] [class*="member_"] [class*="nameAndDecorators_"]::after {
+    color: var(--gs-text);
+    content: ":";
+    font: 400 11px/1.4 var(--gs-font);
+}
+
+[class*="members_"] [class*="member_"] [class*="subText_"],
+[class*="members_"] [class*="member_"] [class*="subText_"] * {
+    color: var(--gs-text) !important;
+    flex: 1 1 0;
+    font: 400 11px/1.4 var(--gs-font) !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Members with no role colour use the shoutbox green */
+[class*="members_"] [class*="member_"] [class*="name_"] > span:not([style*="color"]) {
+    color: #1ebc00 !important;
+}
+
+[class*="members_"] [class*="member_"] [class*="avatar_"] {
+    margin-right: 6px !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Server rail: forum-style square tiles in a framed column, lime frame
+ * on the open server, folders as grey blocks.
+ * ------------------------------------------------------------------ */
+nav[class*="guilds_"] {
+    background: var(--gs-page) !important;
+    border-right: 1px solid var(--gs-line);
+}
+
+/* Header bar: no dark fade strip in front of the toolbar icons */
+section[class*="title_"] [class*="children_"]::after,
+section[class*="title_"] [class*="children_"]::before {
+    display: none !important;
+}
+
+/* System lines (calls, pins, joins) read as a plain line of the post;
+   their icon used to float in the author column. */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="iconContainer_"] {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Calls: the call area is a forum block instead of a black stage -
+ * panel colour, lime rule underneath, square grey forum buttons,
+ * square avatars.
+ * ------------------------------------------------------------------ */
+[class*="callContainer_"] {
+    background: #272726 !important;
+    border: 1px solid var(--gs-line);
+    border-bottom: 2px solid var(--gs-lime);
+    box-sizing: border-box;
+}
+
+[class*="callContainer_"] :is([class*="root_"], [class*="videoBackground"], [class*="videoWrapper_"], [class*="gradient"], [class*="scroller_"]) {
+    background: none !important;
+    background-image: none !important;
+}
+
+[class*="callContainer_"] :is(div, img, button, span, video) {
+    border-radius: 0 !important;
+}
+
+[class*="callContainer_"] foreignObject {
+    mask: none !important;
+}
+
+[class*="callContainer_"] :is(button, [role="button"])[class*="centerButton_"],
+[class*="callContainer_"] [class*="attachedCaretButtonContainer_"] {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    color: #ccc !important;
+}
+
+[class*="callContainer_"] :is(button, [role="button"])[class*="centerButton_"]:hover {
+    background: #1b1b1a !important;
+    border-color: #444 !important;
+}
+
+[class*="callContainer_"] [class*="centerButton_"][class*="red_"],
+[class*="callContainer_"] [class*="centerButton_"][class*="disconnect_"] {
+    background: #5a1f1f !important;
+    border-color: #8a2e2e !important;
+    color: #f0d0d0 !important;
+}
+
+[class*="callContainer_"] [class*="centerButton_"][class*="green_"],
+[class*="callContainer_"] [class*="centerButton_"][class*="join_"] {
+    background: var(--gs-lime) !important;
+    border-color: var(--gs-lime) !important;
+    color: var(--gs-ink) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * System lines (calls, pins, joins, boosts) are their own small bar,
+ * not a line inside the previous person s post.
+ * ------------------------------------------------------------------ */
+li[id^="chat-messages-"] > [role="article"][class*="isSystemMessage_"] {
+    background: var(--gs-post-head) !important;
+    border: 1px solid var(--gs-line) !important;
+    min-height: 0 !important;
+    padding: 5px 12px !important;
+}
+
+li[id^="chat-messages-"] > [role="article"][class*="isSystemMessage_"] [class*="iconContainer_"] {
+    display: flex !important;
+    margin: 0 6px 0 0 !important;
+    position: static !important;
+    width: auto !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Speaking ring in calls: a square lime frame, like the avatar.
+ * ------------------------------------------------------------------ */
+[class*="callContainer_"] svg circle,
+[class*="callContainer_"] [class*="ring_"] {
+    display: none !important;
+}
+
+[class*="callContainer_"] :is([class*="avatarSpeakingOutline_"], [class*="speaking_"] :is(img, [class*="avatar_"], [class*="voiceAvatar_"])) {
+    border-radius: 0 !important;
+    clip-path: none !important;
+}
+
+[class*="callContainer_"] [class*="speaking_"] :is([class*="avatarSpeakingOutline_"], img) {
+    outline: 2px solid var(--gs-lime) !important;
+    outline-offset: 2px !important;
+}
+
+[class*="callContainer_"] [class*="speaking_"],
+[class*="callContainer_"] [class*="avatarSpeaking"] {
+    box-shadow: none !important;
+}
+
+/* Profile effects (wings, sparkles...) are drawn in a layer on top of the
+   profile and covered the forum header and legends, so they are hidden on
+   the big profile and its editor preview. The small pickers still show them. */
+[class*="profileEffects_"],
+[class*="profileContentOuter_"] [class*="profileFrameContainer_"] {
+    display: none !important;
+}
+
+.user-profile-modal-v2 [class*="profileContentColumns_"] > *::before {
+    z-index: 20 !important;
+}
+
+/* ================================================================== *
+ * Rules below replace earlier ones that used :has(). Measured in
+ * Discord: with those rules each style update took about 5x longer.
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ *
+ * Chat posts keep room for the author column without :has():
+ * the first line of a post carries a zero-width float as tall as the
+ * author column (it also paints the post background), and the next
+ * post clears it.
+ * ------------------------------------------------------------------ */
+li[id^="chat-messages-"] > [class*="groupStart_"] {
+    clear: both;
+}
+
+li[id^="chat-messages-"] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::before {
+    background: var(--gs-post);
+    box-shadow: -1px 0 var(--gs-line), 1px 0 var(--gs-line);
+    content: "";
+    float: left;
+    height: 160px;
+    margin-left: calc(-1 * (var(--gs-post-left) + 12px));
+    margin-right: calc(-100% - 12px);
+    pointer-events: none;
+    width: calc(100% + var(--gs-post-left) + 24px);
+}
+
+/* Whatever follows the last message must clear the last float */
+ol[data-list-id="chat-messages"] > :not(li),
+[class*="scrollerSpacer_"] {
+    clear: both;
+}
+
+/* ------------------------------------------------------------------ *
+ * Server channel list as the forum index, without :has():
+ * styles sit on the row wrapper; categories are the wrappers that
+ * carry Discord wrapperCommon class.
+ * ------------------------------------------------------------------ */
+[class*="sidebarList_"] [class*="containerDefault_"] {
+    box-sizing: border-box;
+    margin-inline: 8px !important;
+    padding: 0 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"] {
+    background: var(--gs-panel) !important;
+    border: solid var(--gs-line);
+    border-radius: 0 !important;
+    border-width: 0 1px 1px;
+    box-sizing: border-box;
+    height: 100% !important;
+    margin: 0 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover,
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover,
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] {
+    background: var(--gs-hover) !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="link_"] {
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"] > span {
+    color: #ccc !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"] > span,
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="wrapper_"]:hover [class*="link_"] [class*="name_"] > span {
+    color: #b4e61e !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeSelected_"] [class*="name_"] > span,
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeSelected_"] [class*="name_"] > span {
+    color: var(--gs-text) !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeMuted_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeMuted_"] [class*="name_"] {
+    opacity: 0.5;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="iconContainer_"] svg {
+    color: #4a4a49 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeUnread"] [class*="iconContainer_"] svg,
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeUnread"] [class*="iconContainer_"] svg {
+    color: #5496d8 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after,
+[class*="sidebarList_"] [class*="containerDefault_"] > div > [class*="modeUnread"] [class*="link_"] [class*="name_"]::after {
+    color: var(--gs-link);
+    content: "  [ New posts ]";
+    font: 400 10px/1.4 var(--gs-font);
+    white-space: pre;
+}
+
+/* Categories */
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] {
+    align-items: center !important;
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-bottom: 2px solid var(--gs-lime);
+    border-radius: 4px 4px 0 0 !important;
+    display: flex !important;
+    padding-block: 0 !important;
+}
+
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] > [class*="wrapperCommon_"] [class*="name_"] > div {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Add Account dialog without :has(): Discord own modal box (already in
+   forum colours) with the spectrum line across its top; form and QR keep
+   Discord side-by-side layout. */
+
+[role="dialog"] :is([class*="mainLoginContainer_"], [class*="qrLogin_"]) {
+    --control-primary-background-default: var(--gs-field) !important;
+    --control-primary-background-hover: #1b1b1a !important;
+    --control-primary-border-default: var(--gs-field-border) !important;
+    --control-primary-text-default: #ccc !important;
+}
+
+/* Profile editor preview: Discord repaints the Nitro colour gradient on the
+   inner layers, so those are flattened to the forum grey as well. */
+[class*="profileContentOuter_"],
+[class*="profileContentOuter_"] :is([class*="profileContentInner_"], main[class*="profile_"]) {
+    --profile-gradient-primary-color: #272726 !important;
+    --profile-gradient-secondary-color: #272726 !important;
+    --profile-gradient-overlay-color: transparent !important;
+    background: #272726 !important;
+}
+
+/* The banner stretched behind the whole profile */
+[class*="profileContentInner_"] > [class*="backgroundImage_"] {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Modal boxes (Add Account, Manage Accounts, confirmations...) as the
+ * loader window: dark frame, spectrum line on top, ruled header/footer.
+ * ------------------------------------------------------------------ */
+[class*="outerContainer_"] > [class*="container_"][class*="padding-size-"] {
+    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > header[class*="header_"] {
+    border-bottom: 1px solid var(--gs-line);
+    padding-bottom: 12px !important;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > header [class*="headerTitle_"] {
+    color: var(--gs-heading) !important;
+    font: 700 13px/1.4 var(--gs-font) !important;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > header :is(p, [data-text-variant^="text"], [class*="headerSubtitle_"]) {
+    color: #7d7d79 !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > footer[class*="actionBar_"] {
+    border-top: 1px solid var(--gs-line);
+    padding-top: 12px !important;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > footer[class*="actionBar_"] button {
+    border-radius: 0 !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    height: auto !important;
+    min-height: 28px !important;
+    min-width: 96px;
+}
+
+[class*="outerContainer_"] > [class*="container_"] > footer[class*="actionBar_"] button * {
+    font: inherit !important;
+    min-height: 0 !important;
+}
+
+/* Add Account: both fields get the same forum input box */
+[role="dialog"] [class*="mainLoginContainer_"] {
+    padding-top: 16px !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] :is([class*="inputWrapper_"], [class*="wrapper_"][class*="container_"]) {
+    background-color: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    height: 32px !important;
+    min-height: 0 !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] :is([class*="inputWrapper_"], [class*="wrapper_"][class*="container_"]):focus-within {
+    border-color: var(--gs-lime) !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] input {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    height: 30px !important;
+    min-height: 0 !important;
+    outline: 0 !important;
+}
+
+[role="dialog"] [class*="qrLogin_"] {
+    padding-top: 16px !important;
+}
+
+[role="dialog"] [class*="qrLogin_"] [class*="qrCodeContainer_"] {
+    border: 1px solid var(--gs-field-border);
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] div[class*="input_"] {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+[role="dialog"] [class*="mainLoginContainer_"] input {
+    padding-inline: 8px !important;
+}
+
+[role="dialog"] [class*="qrLogin_"] :is(p, [data-text-variant^="text"], [data-text-variant^="text"] *) {
+    font: 400 11px/1.5 var(--gs-font) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Server rail: square icons in a thin frame, like forum avatars; the
+ * frame turns lime on hover.
+ * ------------------------------------------------------------------ */
+nav[class*="guilds_"] [class*="listItem_"] foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"] :is(img, [class*="wrapper_"], [class*="icon_"], [class*="childWrapper_"], [class*="circleIconButton_"], [class*="folderButton_"]) {
+    border-radius: 0 !important;
+}
+
+nav[class*="guilds_"] [class*="listItem_"] [class*="blobContainer_"],
+nav[class*="guilds_"] [class*="listItem_"] [class*="circleIconButton_"] {
+    border-radius: 0 !important;
+    outline: 1px solid var(--gs-field-border);
+    outline-offset: 1px;
+}
+
+nav[class*="guilds_"] [class*="listItem_"]:hover [class*="blobContainer_"],
+nav[class*="guilds_"] [class*="listItem_"]:hover [class*="circleIconButton_"] {
+    outline-color: var(--gs-lime);
+}
+
+nav[class*="guilds_"] [class*="numberBadge_"] {
+    border-radius: 2px !important;
+    font: 700 10px/1 var(--gs-font) !important;
+}
+
+/* Messages that mention you: Discord turns the article's ::before into an
+   absolutely placed highlight bar, which cancelled the float that gives a
+   short post its minimum height (avatars then ran into the next post). */
+li[id^="chat-messages-"] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::before {
+    border-radius: 0 !important;
+    bottom: auto !important;
+    display: block !important;
+    inset: auto !important;
+    position: static !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion. Only cheap effects: colour fades on hover, and a short
+ * fade/slide when a menu, popout or dialog opens. Nothing is animated
+ * per message, so scrolling chat costs nothing extra.
+ * ------------------------------------------------------------------ */
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"],
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"],
+[class*="sidebarList_"] [class*="containerDefault_"] [class*="name_"] > span,
+[class*="privateChannels_"] [class*="interactive_"],
+[class*="privateChannels_"] [class*="name_"],
+[class*="members_"] [class*="member_"],
+nav[class*="guilds_"] [class*="blobContainer_"],
+:is([class^="menu_"], [class*=" menu_"]) [class*="item_"],
+button,
+a {
+    transition: color 0.12s ease-out, background-color 0.12s ease-out, border-color 0.12s ease-out, outline-color 0.12s ease-out !important;
+}
+
+@keyframes gs-open {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+:is([class^="menu_"], [class*=" menu_"]),
+.user-profile-popout,
+[class*="outerContainer_"] > [class*="container_"][class*="padding-size-"],
+[class*="autocomplete_"],
+[class*="tooltip_"] {
+    animation: gs-open 0.14s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+    }
+}
+
+/* ------------------------------------------------------------------ *
+ * "started a thread" lines. The gap above is a border, because a margin
+ * is swallowed when the line follows a short post; Discord's L-shaped
+ * connector is dropped; the thread preview is a forum quote box.
+ * ------------------------------------------------------------------ */
+li[id^="chat-messages-"] > [role="article"][class*="isSystemMessage_"] {
+    background-clip: padding-box !important;
+    border-top: 6px solid transparent !important;
+    box-shadow: inset 0 1px var(--gs-line);
+    margin-top: 0 !important;
+}
+
+li[id^="chat-messages-"] > [class*="hasThread_"]::after,
+li[id^="chat-messages-"] > [class*="hasThread_"] > [class*="contents_"]::before {
+    display: none !important;
+}
+
+li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > [class*="container_"] {
+    background: #30302f !important;
+    border: 1px solid #606060 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-top: 6px !important;
+    padding: 6px 8px !important;
+}
+
+li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > [class*="container_"] * {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+li[id^="chat-messages-"] > [class*="hasThread_"] [id^="message-accessories-"] > [class*="container_"] [class*="cta_"] {
+    color: var(--gs-link) !important;
+    font-weight: 400 !important;
+    margin-left: 6px;
+}
+
+/* ------------------------------------------------------------------ *
+ * "Welcome to #channel" at the top of a channel: a forum block with a
+ * grey header bar and the description as its body.
+ * ------------------------------------------------------------------ */
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    clear: both;
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="emptyChannelIcon_"] {
+    display: none !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
+    background: var(--gs-header) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 8px !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] * {
+    font: inherit !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.5 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
+    margin: 0 !important;
+    padding: 0 12px 10px !important;
+}
+
+/* "N new messages since..." bar: the forum's purple notice colours */
+[class*="newMessagesBar_"] {
+    background: var(--gs-notice) !important;
+    border: 1px solid var(--gs-notice-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="newMessagesBar_"],
+[class*="newMessagesBar_"] button,
+[class*="newMessagesBar_"] button * {
+    color: var(--gs-notice-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* "Welcome to <server>" at the top of the first channel: same forum block
+   as the channel welcome. */
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > h3[class*="header_"] {
+    border-bottom: 1px solid var(--gs-lime) !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"],
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] {
+    align-items: stretch !important;
+    background: none !important;
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    text-align: left !important;
+    width: auto !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] {
+    background: var(--gs-header) !important;
+    border-bottom: 1px solid var(--gs-lime) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    text-align: left !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] * {
+    display: inline !important;
+    font: inherit !important;
+    margin: 0 !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] ~ * {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.5 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    text-align: left !important;
+}
+
+/* Server invite card: forum quote box, square, lime Join button */
+[class*="guildInviteContainer_"] {
+    background: #30302f !important;
+    border: 1px solid #606060 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+[class*="guildInviteContainer_"] * {
+    border-radius: 0 !important;
+    font-family: var(--gs-font) !important;
+}
+
+[class*="guildInviteContainer_"] [class*="mainContent_"],
+[class*="guildInviteContainer_"] [class*="cardHeightMeasure_"] {
+    background: none !important;
+}
+
+[class*="guildInviteContainer_"] button {
+    background: var(--gs-lime) !important;
+    border: 1px solid #0c0c0c !important;
+    color: var(--gs-ink) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 28px !important;
+}
+
+[class*="guildInviteContainer_"] button * {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+[class*="guildInviteContainer_"] button:hover {
+    filter: brightness(1.12);
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"] > [class*="inner_"] > div {
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    width: auto !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] h3[class*="titleName_"] > :first-child::after {
+    content: "\00a0";
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="container_"]:not(h3):not([class*="description_"]):not([class*="emptyChannelIcon_"]) {
+    padding: 0 !important;
+}
+
+/* Your own name in chat: the forum's yellow (usergroup-2, #fc0) instead of
+   blue. Needs Vencord's "ThemeAttributes" plugin, which marks your own
+   messages with data-is-self. */
+[data-is-self="true"]:not([data-gs-group]) h3 [class*="username_"],
+[data-is-self="true"]:not([data-gs-group]) h3 [class*="username_"] * {
+    color: #fc0 !important;
+    -webkit-text-fill-color: #fc0 !important;
+}
+
+[data-is-self="true"]:not([data-gs-group]) h3 [class*="username_"]:hover,
+[data-is-self="true"]:not([data-gs-group]) h3 [class*="username_"]:hover * {
+    color: #ffe478 !important;
+    -webkit-text-fill-color: #ffe478 !important;
+}
+
+/* Loading screen: Discord's "Did you know" text must not show beside
+   "Connecting..." (a later font rule had made it visible again). */
+[class*="tipTitle_"][class*="tipTitle_"] {
+    color: transparent !important;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    line-height: 0 !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+[class*="tipTitle_"][class*="tipTitle_"] > * {
+    display: none !important;
+}
+
+[class*="tipTitle_"][class*="tipTitle_"]::after {
+    color: #6e6e6a !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+    -webkit-text-fill-color: #6e6e6a !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Message Requests page: each request is a row of a forum table.
+ * ------------------------------------------------------------------ */
+[class*="messageRequestItem_"] {
+    background: var(--gs-panel) !important;
+    border: solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    border-width: 0 1px 1px !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+}
+
+[class*="messageRequestItem_"][class*="firstItem_"] {
+    border-top: 1px solid var(--gs-lime) !important;
+}
+
+[class*="messageRequestItem_"]:hover,
+[class*="messageRequestItem_"][class*="active_"] {
+    background: var(--gs-hover) !important;
+}
+
+[class*="messageRequestItem_"]::before,
+[class*="messageRequestItem_"]::after {
+    display: none !important;
+}
+
+[class*="messageRequestItem_"] * {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+[class*="messageRequestItem_"] :is(h1, h2, h3, strong, [class*="username_"], [class*="userName_"], [class*="name_"], [data-text-variant^="heading"]) {
+    color: var(--gs-link) !important;
+    font-weight: 700 !important;
+}
+
+[class*="messageRequestItem_"]:hover :is(h1, h2, h3, strong, [class*="username_"], [class*="userName_"], [class*="name_"], [data-text-variant^="heading"]) {
+    color: var(--gs-link-hover) !important;
+}
+
+[class*="messageRequestItem_"] foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+[class*="messageRequestItem_"] :is(img, [class*="avatar_"], button) {
+    border-radius: 0 !important;
+}
+
+[class*="messageRequestItem_"] button {
+    font-weight: 700 !important;
+    min-height: 24px !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Incoming call popup: loader box with the spectrum line, square avatar
+ * and square buttons. Written from Discord's class naming without the
+ * popup on screen, so it may need a second pass.
+ * ------------------------------------------------------------------ */
+[class*="incomingCall_"] {
+    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
+}
+
+[class*="incomingCall_"] *,
+[class*="incomingCallInner_"] {
+    border-radius: 0 !important;
+    font-family: var(--gs-font) !important;
+}
+
+[class*="incomingCallInner_"] {
+    background: none !important;
+}
+
+[class*="incomingCall_"] foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+[class*="incomingCall_"] :is(h1, h2, h3, [data-text-variant^="heading"]) {
+    color: var(--gs-link) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+}
+
+[class*="incomingCall_"] :is(p, [data-text-variant^="text"]) {
+    color: #7d7d79 !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="incomingCall_"] button {
+    border: 1px solid #0c0c0c !important;
+    box-shadow: none !important;
+}
+
+/* Message Requests: "Pending Requests - N" as the table's header bar */
+h2[class*="sectionTitle_"][class*="container_"] {
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-bottom: 0;
+    box-sizing: border-box;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    margin: 8px 0 0 !important;
+    padding: 6px 8px !important;
+    text-transform: none !important;
+}
+
+/* Requests / Spam tabs: forum menu links, the open one in a lime-ruled box */
+[class*="topPill_"] > [class*="item_"] {
+    background: none !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    margin: 0 4px !important;
+    padding: 3px 8px !important;
+}
+
+[class*="topPill_"] > [class*="item_"],
+[class*="topPill_"] > [class*="item_"] * {
+    color: var(--gs-link) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="topPill_"] > [class*="item_"]:hover,
+[class*="topPill_"] > [class*="item_"]:hover * {
+    color: var(--gs-link-hover) !important;
+}
+
+[class*="topPill_"] > [class*="item_"][class*="selected_"] {
+    background: var(--gs-inset) !important;
+    border-color: var(--gs-line) !important;
+    border-bottom-color: var(--gs-lime) !important;
+}
+
+[class*="topPill_"] > [class*="item_"][class*="selected_"],
+[class*="topPill_"] > [class*="item_"][class*="selected_"] * {
+    color: var(--gs-text) !important;
+    font-weight: 700 !important;
+}
+
+/* Start of a DM (also the request preview panel): no big avatar above the
+   block (its decoration stuck out to the left), small forum text inside. */
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > :is([role="img"], [class*="avatar"], svg, img):not(h3) {
+    display: none !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] :is(h1, h2, h3, [data-text-variant^="heading"]) {
+    color: var(--gs-link) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+    margin: 0 0 6px !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button {
+    border-radius: 0 !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 26px !important;
+}
+
+[class*="scrollerInner_"] > div[id^="chat-messages-"][class*="container_"] > [class*="description_"] button * {
+    font: inherit !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Friends > Add Friend: forum blocks with grey header bars, a forum
+ * input box, everything square.
+ * ------------------------------------------------------------------ */
+#add_friend-tab * {
+    border-radius: 0 !important;
+}
+
+#add_friend-tab > header[class*="header_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    margin: 12px 20px 0 12px !important;
+    padding: 0 0 12px !important;
+}
+
+#add_friend-tab > header[class*="header_"] > :not(h2) {
+    margin-inline: 12px !important;
+}
+
+#add_friend-tab > header[class*="header_"] img {
+    display: none !important;
+}
+
+#add_friend-tab :is(h1, h2, h3) {
+    background: var(--gs-header) !important;
+    border-bottom: 1px solid var(--gs-lime);
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 0 10px !important;
+    padding: 8px !important;
+    text-transform: none !important;
+}
+
+#add_friend-tab :is(p, [data-text-variant^="text"], [class*="description_"]) {
+    font: 400 11px/1.5 var(--gs-font) !important;
+}
+
+#add_friend-tab [class*="addFriendInputWrapper_"] {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    box-shadow: none !important;
+    margin-top: 8px !important;
+}
+
+#add_friend-tab [class*="addFriendInputWrapper_"]:focus-within {
+    border-color: var(--gs-lime) !important;
+}
+
+#add_friend-tab [class*="addFriendInputWrapper_"] :is(input, textarea) {
+    background: none !important;
+    caret-color: var(--gs-lime);
+    font: 400 12px/1.4 var(--gs-font) !important;
+}
+
+#add_friend-tab [class*="friendNoteTextContainer_"] {
+    border-top: 1px solid var(--gs-field-border) !important;
+}
+
+#add_friend-tab button {
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 24px !important;
+}
+
+#add_friend-tab button * {
+    font: inherit !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Friends lists (Online / All / Pending) and the "Other requests"
+ * dialog: proper table rows, compact header bar, square avatars.
+ * ------------------------------------------------------------------ */
+[class*="peopleColumn_"] [class*="sectionTitle_"] h2,
+[class*="peopleColumn_"] h2[class*="title_"][class*="container_"] {
+    background: none !important;
+    border: 0 !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 2px 0 !important;
+}
+
+[class*="peopleColumn_"] [class*="sectionTitle_"] button,
+[class*="peopleColumn_"] [class*="sectionTitle_"] button * {
+    color: var(--gs-link) !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+[class*="peopleListItem_"] {
+    height: auto !important;
+    min-height: 40px;
+}
+
+[class*="peopleListItem_"] [class*="rowButton_"] {
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    padding-block: 2px !important;
+}
+
+[class*="peopleListItem_"] foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+[class*="peopleListItem_"] :is(img, [class*="avatar_"]) {
+    border-radius: 0 !important;
+}
+
+[class*="peopleListItem_"] [class*="actions_"] {
+    margin-left: auto !important;
+}
+
+[class*="peopleListItem_"] [class*="actionButton_"] {
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+/* "View other requests" link under the Pending list */
+[class*="viewSpamButton_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line);
+    margin: 6px 20px 8px 12px !important;
+    padding: 4px 8px !important;
+}
+
+[class*="viewSpamButton_"] button,
+[class*="viewSpamButton_"] button * {
+    color: var(--gs-link) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="viewSpamButton_"] button:hover * {
+    color: var(--gs-link-hover) !important;
+}
+
+/* Rows inside a dialog (Other requests) have no side margins */
+[role="dialog"] [class*="peopleListItem_"] {
+    margin-inline: 0 !important;
+}
+
+/* Add Friend: the Explore Discoverable Servers card closes the block */
+#add_friend-tab [class*="grid_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line);
+    border-top: 0;
+    display: block !important;
+    margin: 0 20px 0 12px !important;
+    padding: 0 !important;
+}
+
+#add_friend-tab [class*="grid_"] > * {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+    max-width: none !important;
+    padding: 8px 12px !important;
+    width: 100% !important;
+}
+
+#add_friend-tab [class*="grid_"] > *:hover {
+    background: var(--gs-hover) !important;
+}
+
+#add_friend-tab > header[class*="header_"] + * :is(h1, h2, h3) {
+    margin-bottom: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Friends > Active Now column: header bar plus square forum blocks.
+ * ------------------------------------------------------------------ */
+[class*="nowPlayingColumn_"] {
+    border-left: 1px solid var(--gs-line) !important;
+}
+
+[class*="nowPlayingColumn_"] * {
+    border-radius: 0 !important;
+}
+
+[class*="nowPlayingColumn_"] foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+[class*="nowPlayingScroller_"] > :is(h1, h2, h3),
+[class*="nowPlayingScroller_"] > * > :is(h1, h2, h3):first-child,
+[class*="nowPlayingColumn_"] [class*="header_"]:is(h1, h2, h3) {
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-line);
+    border-bottom-color: var(--gs-lime);
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 0 8px !important;
+    padding: 6px 8px !important;
+}
+
+[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+    margin-bottom: 6px !important;
+}
+
+[class*="nowPlayingColumn_"] [class*="itemCard_"]:hover {
+    background: var(--gs-hover) !important;
+}
+
+[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(h1, h2, h3, [class*="emptyHeader_"]) {
+    color: #ccc !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="nowPlayingColumn_"] :is([class*="itemCard_"], [class*="emptyCard_"]) :is(p, [data-text-variant^="text"], [class*="emptyText_"]) {
+    font: 400 10px/1.5 var(--gs-font) !important;
+}
+
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="section_"],
+[class*="nowPlayingColumn_"] [class*="itemCard_"] [class*="body_"] > * {
+    background-color: var(--gs-inset) !important;
+    border-color: var(--gs-line) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Streams in the loader frame: the floating stream window and the
+ * video tiles inside a call (your own share and the ones you watch).
+ * ------------------------------------------------------------------ */
+[class*="pictureInPictureWindow_"] {
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px var(--gs-line), 0 0 0 6px var(--gs-panel), 0 0 0 7px #0c0c0c, 0 10px 28px 6px #000a !important;
+    overflow: visible !important;
+}
+
+[class*="pictureInPictureWindow_"] *,
+[class*="pictureInPictureVideo_"] {
+    border-radius: 0 !important;
+}
+
+[class*="pictureInPictureWindow_"]::after,
+[class*="callContainer_"] [class*="tile_"]::after {
+    background: var(--gs-spectrum);
+    content: "";
+    height: 2px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 20;
+}
+
+[class*="pictureInPictureVideo_"] [class*="headerTitle_"] {
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="callContainer_"] [class*="tile_"] {
+    border-radius: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Call view tiles: the loader frame drawn inside each tile, so frames
+ * of neighbouring tiles no longer overlap.
+ * ------------------------------------------------------------------ */
+[class*="callContainer_"] [class*="tile_"] {
+    box-shadow: none !important;
+}
+
+[class*="callContainer_"] [class*="tile_"]::before {
+    box-shadow: inset 0 0 0 1px #0c0c0c, inset 0 0 0 4px var(--gs-panel), inset 0 0 0 5px var(--gs-line);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 19;
+}
+
+[class*="callContainer_"] [class*="tile_"]::after {
+    left: 5px;
+    right: 5px;
+    top: 5px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Voice panel above your name (Voice Connected, stream row, buttons):
+ * square, ruled sections, forum buttons.
+ * ------------------------------------------------------------------ */
+:is([class^="panels_"], [class*=" panels_"]) *,
+:is([class^="panels_"], [class*=" panels_"]) {
+    border-radius: 0 !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) > * {
+    border-top: 1px solid var(--gs-line);
+}
+
+:is([class^="panels_"], [class*=" panels_"]) foreignObject {
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"],
+:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatus_"] * {
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"],
+:is([class^="panels_"], [class*=" panels_"]) [class*="rtcConnectionStatusConnected_"] * {
+    color: var(--gs-lime) !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] {
+    gap: 4px !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button {
+    background: var(--gs-field) !important;
+    border: 1px solid var(--gs-field-border) !important;
+    box-shadow: none !important;
+    min-height: 26px !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="actionButtons_"] button:hover {
+    background: var(--gs-hover) !important;
+    border-color: var(--gs-lime) !important;
+}
+
+:is([class^="panels_"], [class*=" panels_"]) [class*="activityPanel_"] :is([class*="title_"], [class*="name_"]) {
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * User popout (click on a name or on yourself) and the side profile:
+ * loader box, no Nitro frame/decoration, square everything, forum text.
+ * ------------------------------------------------------------------ */
+[class*="profileFrameContainer_"],
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) :is([class*="avatarDecoration_"], [class*="profileEffects_"]) {
+    display: none !important;
+}
+
+.user-profile-popout,
+.user-profile-popout.custom-profile-frame {
+    background: var(--gs-spectrum) 0 0 / 100% 2px no-repeat, #272726 !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c, 0 8px 24px #000a !important;
+    filter: none !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) * {
+    border-radius: 0 !important;
+}
+
+.user-profile-popout :is(section, [class*="card_"], [class*="overlay_"] > [class*="container_"], [class*="menu_"], [role="menu"], [role="group"]) {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+}
+
+.user-profile-popout [role="group"] {
+    border: 0 !important;
+    background: none !important;
+}
+
+.user-profile-popout :is([role="menuitem"], [class*="menuItem_"], [class*="item_"]) {
+    background: none !important;
+}
+
+.user-profile-popout :is([role="menuitem"], [class*="menuItem_"], [class*="item_"]),
+.user-profile-popout :is([role="menuitem"], [class*="menuItem_"], [class*="item_"]) :is(div, span) {
+    color: #ccc !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-popout :is([role="menuitem"], [class*="menuItem_"], [class*="item_"]):hover,
+.user-profile-popout :is([role="menuitem"], [class*="menuItem_"], [class*="item_"]):hover :is(div, span) {
+    background: var(--gs-hover) !important;
+    color: #b4e61e !important;
+}
+
+.user-profile-popout button {
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 26px !important;
+}
+
+.user-profile-popout button * {
+    font: inherit !important;
+}
+
+.user-profile-popout :is([class*="username_"], [class*="userTag_"], [class*="nickname_"], h1, h2, h3) {
+    font-family: var(--gs-font) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+/* Empty spacer sections in the popout get no box */
+.user-profile-popout section:empty {
+    display: none !important;
+}
+
+/* Popout: no decorative stacked card behind the menu (the "empty box") */
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="backgroundCardContainer_"] {
+    display: none !important;
+}
+
+/* Popout: custom status as a small forum quote box, without the thought-
+   bubble dots */
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"]::before,
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"]::after,
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"]::before,
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"]::after,
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after {
+    display: none !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] {
+    background: #30302f !important;
+    border: 1px solid #606060 !important;
+    box-shadow: none !important;
+    padding: 3px 8px !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="header_"] > [class*="container_"] > [class*="outer_"] > [class*="inner_"] {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) [class*="statusText_"] {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+/* The popout's menu section is only a wrapper: no box of its own */
+.user-profile-popout section[class*="container_"] {
+    background: none !important;
+    border: 0 !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign, .custom-user-profile-theme) section[class*="container_"][class*="container_"] {
+    background: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Profile popout / side profile / profile window, third pass: the
+ * hidden banner no longer leaves an empty band above the avatar.
+ * ------------------------------------------------------------------ */
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] {
+    align-items: flex-start !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 12px 12px 0 !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] > :is(svg, [class*="banner"], [class*="mask_"]) {
+    display: none !important;
+}
+
+:is(.user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) > [class*="inner_"] > [class*="header_"] > :is([class*="avatar_"], [class*="container_"]) {
+    inset: auto !important;
+    margin: 0 !important;
+    position: relative !important;
+}
+
+.user-profile-modal-v2 [class*="profileHeaderBannerContainer_"] {
+    display: none !important;
+}
+
+.user-profile-modal-v2 header[class*="profileHeader_"] {
+    min-height: 0 !important;
+    padding-top: 12px !important;
+}
+
+.user-profile-modal-v2 header[class*="profileHeader_"] [class*="headerInner_"] {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.user-profile-modal-v2 header[class*="profileHeader_"] :is([class*="avatar_"], [class*="avatarWrapper_"]) {
+    inset: auto !important;
+    margin-top: 0 !important;
+    position: relative !important;
+}
+
+.user-profile-modal-v2,
+.user-profile-modal-v2 * {
+    --custom-user-profile-banner-height: 0px !important;
+}
+
+.user-profile-modal-v2 main[class*="profile_"] > header[class*="profileHeader_"],
+.user-profile-modal-v2 main[class*="profile_"] > header[class*="profileHeader_"] > * {
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    top: auto !important;
+}
+
+.user-profile-modal-v2 main[class*="profile_"] > header[class*="profileHeader_"] > * {
+    padding-top: 0 !important;
+}
+
+/* One text size for the name lines in profiles */
+:is(.user-profile-modal-v2, .user-profile-popout, .user-profile-sidebar, .user-profile-sidebar-redesign) :is([class*="userTag_"], [class*="userTagUsername_"], [class*="nickname_"], [class*="discriminator_"], [class*="pronouns"]) {
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-modal-v2.user-profile-modal-v2,
+.user-profile-modal-v2.user-profile-modal-v2 * {
+    --custom-user-profile-banner-height: 84px !important;
+}
+
+/* Profile window and editor: custom status as a quote box, no bubble dots */
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"]::before,
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"]::after,
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"]::before,
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"]::after,
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"] > [class*="inner_"]::before,
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"] > [class*="inner_"]::after {
+    display: none !important;
+}
+
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"] {
+    background: #30302f !important;
+    border: 1px solid #606060 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 3px 8px !important;
+}
+
+.user-profile-modal-v2 [class*="profileHeader_"] [class*="container_"] > [class*="outer_"] > [class*="inner_"] {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.user-profile-modal-v2 [class*="statusText_"] {
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+.user-profile-modal-v2 [class*="backgroundCardContainer_"] {
+    display: none !important;
+}
+
+/* Profile window: "Amp up your profile" card as a dark forum box */
+.user-profile-modal-v2 [class*="upsellContainer_"] [class*="upsellRefreshCard_"][class*="card_"] {
+    background: #1c1c1b !important;
+    border: 1px solid #353534 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.user-profile-modal-v2 [class*="upsellContainer_"] [class*="upsellRefresh_"],
+.user-profile-modal-v2 [class*="upsellContainer_"] [class*="upsellHeader_"] {
+    background: none !important;
+}
+
+.user-profile-modal-v2 [class*="upsellContainer_"] [class*="upsellHeader_"] {
+    color: var(--gs-text, #c3c3c3) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+/* Profile window: Bio text gets the full width under its label, so ASCII art does not wrap */
+.user-profile-modal-v2 section[class*="section_"] > :is([class*="editableContent_"], [class*="descriptionClamp_"]) {
+    grid-column: 1 / -1 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+.user-profile-modal-v2 section[class*="section_"] > [class*="editableContent_"] * {
+    max-width: none !important;
+}
+
+.user-profile-modal-v2 section[class*="section_"] > :is([class*="editableContent_"], [class*="descriptionClamp_"]) {
+    grid-row: 2 !important;
+    margin-top: 4px !important;
+}
+
+.user-profile-modal-v2 section[class*="section_"] > [class*="editableContent_"] {
+    background: #1c1c1b !important;
+    border: 1px solid #353534 !important;
+    box-sizing: border-box !important;
+    padding: 4px 6px !important;
+}
+
+.user-profile-modal-v2 section[class*="section_"] > [class*="editableContent_"] :is(div, span) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Profile window: widget tiles on the Board tab as dark forum boxes */
+.user-profile-modal-v2 [class*="widgetGrid_"] {
+    gap: 8px !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] > * {
+    background: #1c1c1b !important;
+    border: 1px solid #353534 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] > *:hover {
+    border-color: var(--gs-accent, #95b806) !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] > * * {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] :is(img, video, [style*="background-image"]) {
+    filter: brightness(0.45) saturate(0.6);
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] :is(div, span, h1, h2, h3) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+}
+
+.user-profile-modal-v2 [class*="empty_"] > [class*="textContainer_"] :is(h1, h2, h3, div, span) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+/* Edited posts: "Last edited (date)" on its own italic line, like the forum */
+[class*="messageContent_"] > span[class*="timestamp_"] {
+    display: block !important;
+    height: auto !important;
+    margin: 8px 0 0 !important;
+    position: static !important;
+    text-indent: 0 !important;
+    width: auto !important;
+}
+
+[class*="messageContent_"] > span[class*="timestamp_"] > time > [class*="edited_"] {
+    display: none !important;
+}
+
+[class*="messageContent_"] > span[class*="timestamp_"] > time::before {
+    color: var(--gs-text) !important;
+    content: "Last edited";
+    font: italic 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="messageContent_"] > span[class*="timestamp_"] > time[aria-label]::before {
+    content: "Last edited (" attr(aria-label) ")";
+}
+
+/* ------------------------------------------------------------------ *
+ * Server / channel settings (full-screen layout with a side list),
+ * laid out like the user settings above: a "menu" block on the left,
+ * a titled block on the right. Also shared controls for both pages.
+ * ------------------------------------------------------------------ */
+[class*="standardSidebarView_"] {
+    background: var(--gs-inset) !important;
+    gap: 8px;
+    padding: 8px !important;
+}
+
+/* Left block: the menu */
+[class*="standardSidebarView_"] > [class*="sidebarRegion_"] {
+    background: var(--gs-menu) !important;
+    border: 1px solid var(--gs-line);
+    flex: 0 0 200px !important;
+    justify-content: flex-start !important;
+}
+
+[class*="standardSidebarView_"] [class*="sidebarRegionScroller_"] {
+    align-items: stretch !important;
+    background: none !important;
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+}
+
+[class*="standardSidebarView_"] nav[class*="sidebar_"] {
+    box-sizing: border-box;
+    padding: 0 0 12px !important;
+    width: 100% !important;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] {
+    gap: 0 !important;
+}
+
+/* Group titles become forum block headers */
+[class*="standardSidebarView_"] [class*="side_"] > [class*="header_"] {
+    background: var(--gs-header) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    margin: 0 0 4px !important;
+    padding: 6px 12px !important;
+    text-transform: none !important;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] > [class*="header_"] * {
+    color: inherit !important;
+    font: inherit !important;
+    text-transform: none !important;
+}
+
+/* Menu entries: bold blue links, the current one in plain text colour */
+[class*="standardSidebarView_"] [class*="side_"] > [class*="item_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 !important;
+    padding: 3px 12px !important;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] > [class*="item_"] * {
+    font: inherit !important;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] > [class*="item_"]:hover {
+    color: var(--gs-link-hover) !important;
+    text-decoration: underline;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] > [class*="item_"][class*="selected_"] {
+    color: var(--gs-text) !important;
+    text-decoration: none;
+}
+
+[class*="standardSidebarView_"] [class*="side_"] > [class*="separator_"] {
+    background: none !important;
+    height: 8px !important;
+    margin: 0 !important;
+}
+
+/* Right block: the page */
+[class*="standardSidebarView_"] > [class*="contentRegion_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line);
+    flex: 1 1 auto !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentRegionScroller_"] {
+    background: none !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] {
+    box-sizing: border-box;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 20px 20px 40px !important;
+    width: 100% !important;
+}
+
+/* Page title as the block header bar with the lime rule under it */
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is(h1, h2[class*="h1_"], [class*="sectionTitle_"] > :is(h1, h2)) {
+    background: var(--gs-header) !important;
+    border-bottom: 2px solid var(--gs-lime) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: -20px -20px 16px !important;
+    padding: 8px 12px !important;
+    text-transform: none !important;
+}
+
+/* Text sizes */
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is(h2, h3, h4, h5, label, legend, [class*="title_"]) {
+    color: var(--gs-strong) !important;
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+    text-transform: none !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is(p, span, [data-text-variant], [class*="description_"], [class*="note_"], [class*="markup_"]) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is([class*="description_"], [class*="note_"]) {
+    color: var(--gs-muted) !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] [class*="divider_"] {
+    border-color: var(--gs-line) !important;
+}
+
+/* Cards and list rows (roles, members, emoji, bans, audit log, integrations) */
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is([class*="card_"], [class*="cardPrimary_"], [class*="auditLog_"], [class*="integration_"], [class*="backgroundModifierContainer_"]) {
+    background-color: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is([class*="roleRow_"], [class*="emojiRow_"], [class*="memberRow_"], [class*="bannedUser_"], tr) {
+    border-color: var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is([class*="roleRow_"], [class*="emojiRow_"], [class*="memberRow_"], [class*="bannedUser_"], tbody tr):hover {
+    background-color: var(--gs-hover) !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumn_"] :is(th, [class*="headerCell_"], [class*="tableHeader_"]) {
+    background: var(--gs-header) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    text-transform: none !important;
+}
+
+/* Close button (top right) as a small square forum button */
+[class*="standardSidebarView_"] [class*="toolsContainer_"] {
+    flex: 0 0 auto !important;
+    padding: 12px 12px 0 0 !important;
+    position: absolute !important;
+    right: 8px;
+    top: 8px;
+    width: auto !important;
+}
+
+[class*="standardSidebarView_"] [class*="closeButton_"] {
+    background: var(--gs-raised) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    height: 24px !important;
+    width: 24px !important;
+}
+
+[class*="standardSidebarView_"] [class*="closeButton_"]:hover {
+    border-color: var(--gs-lime) !important;
+}
+
+[class*="standardSidebarView_"] [class*="keybind_"] {
+    display: none !important;
+}
+
+/* Unsaved-changes bar as the purple notice */
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [class*="noticeRegion_"] > [class*="container_"],
+[class*="noticeRegion_"] [class*="container_"][class*="shaking_"],
+[class*="noticeRegion_"] > [class*="container_"] {
+    background: var(--gs-notice) !important;
+    border: 1px solid var(--gs-notice-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--gs-notice-text) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+/* Shared controls on both settings pages */
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, [class*="select_"], [class*="css-"][class*="-control"]) {
+    background-color: var(--gs-field) !important;
+    border-color: var(--gs-field-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) :is(input, textarea):focus {
+    border-color: var(--gs-lime) !important;
+}
+
+/* Sliders: flat track, lime fill, square grabber */
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [class*="slider_"] :is([class*="bar_"], [class*="barFill_"]) {
+    border-radius: 0 !important;
+    height: 4px !important;
+}
+
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [class*="slider_"] [class*="bar_"] {
+    background: var(--gs-inset) !important;
+    box-shadow: 0 0 0 1px var(--gs-line);
+}
+
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [class*="slider_"] [class*="barFill_"] {
+    background: var(--gs-lime) !important;
+}
+
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [class*="slider_"] [class*="grabber_"] {
+    background: var(--gs-raised) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    height: 14px !important;
+    margin-top: -7px !important;
+    width: 8px !important;
+}
+
+/* Radio rows / option cards */
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [role="radiogroup"] > [class*="item_"],
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [role="radio"][class*="item_"] {
+    background-color: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+:is([class*="standardSidebarView_"], aside[class*="sidebar_"] + [class*="content_"]) [role="radio"][aria-checked="true"] {
+    border-color: var(--gs-lime) !important;
+}
+
+/* Widget tiles: no placeholder preview, just the icon and label on a dark box */
+.user-profile-modal-v2 [class*="widgetGrid_"] [class*="addButtonContent_"] > [class*="container_"] {
+    visibility: hidden !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] [class*="addButtonContent_"] > [class*="overlay_"],
+.user-profile-modal-v2 [class*="widgetGrid_"] :is([class*="addButtonContainer_"], [class*="addButtonContent_"]) {
+    background: none !important;
+    backdrop-filter: none !important;
+}
+
+.user-profile-modal-v2 [class*="widgetGrid_"] [class*="overlay_"] * {
+    color: var(--gs-text) !important;
+}
+
+/* On/off switches: square, lime when on. Discord sets the colour inline,
+   so the blurple is turned to lime with a hue shift (grey "off" stays grey). */
+[data-mana-component="switch"] {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: hue-rotate(197deg) saturate(1.6) brightness(0.95);
+}
+
+[data-mana-component="switch"] * {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Server settings pages in the newer layout (Server Profile etc.) */
+[class*="standardSidebarView_"] [class*="contentRegion_"] h2[data-text-variant^="heading-lg"],
+[class*="standardSidebarView_"] [class*="contentRegion_"] h2[data-text-variant^="heading-xl"] {
+    background: var(--gs-header) !important;
+    border-bottom: 2px solid var(--gs-lime) !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    margin: 0 0 10px !important;
+    padding: 8px 12px !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentRegion_"] :is(legend, label, h3, h4, [data-text-variant]) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentRegion_"] legend {
+    color: var(--gs-link) !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentRegion_"] [class*="divider_"] {
+    background: var(--gs-line) !important;
+    border-color: var(--gs-line) !important;
+}
+
+[class*="standardSidebarView_"] [class*="contentColumnScrollable_"] {
+    max-width: none !important;
+    padding: 20px !important;
+}
+
+/* Empty voice channel view ("Join Voice"): no blurple pulse, plain forum look */
+[class*="callContainer_"] [class*="pulseGradient_"] {
+    display: none !important;
+}
+
+[class*="callContainer_"] h2[class*="channelName_"] {
+    color: var(--gs-strong) !important;
+    font: 700 13px/1.4 var(--gs-font) !important;
+}
+
+[class*="callContainer_"] [class*="participantsRow_"],
+[class*="callContainer_"] [class*="participantsRow_"] * {
+    color: var(--gs-muted) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="callContainer_"] [class*="joinButton_"] button,
+[class*="callContainer_"] button[class*="joinButton_"] {
+    background: var(--gs-lime) !important;
+    border: 1px solid var(--gs-lime-active) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--gs-ink) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    min-height: 0 !important;
+    padding: 5px 14px !important;
+}
+
+[class*="callContainer_"] [class*="joinButton_"] button:hover,
+[class*="callContainer_"] button[class*="joinButton_"]:hover {
+    background: var(--gs-lime-hover) !important;
+}
+
+[class*="callContainer_"] [class*="joinButton_"] button * {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+/* Edited line, real structure: timestamp_ > span > time[datetime] > edited_ */
+[class*="messageContent_"] > span[class*="timestamp_"] time > [class*="edited_"] {
+    display: none !important;
+}
+
+[class*="messageContent_"] > span[class*="timestamp_"] time::before {
+    color: var(--gs-text) !important;
+    content: "Last edited";
+    font: italic 400 11px/1.4 var(--gs-font) !important;
+}
+
+/* Vencord's own switches (Plugins page): square, lime when on */
+.vc-switch-container {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+}
+
+.vc-switch-container.vc-switch-checked {
+    background: var(--gs-lime) !important;
+    border-color: var(--gs-lime-active) !important;
+}
+
+.vc-switch-slider rect {
+    rx: 0;
+    ry: 0;
+}
+
+/* Server Profile preview card: square corners */
+[class*="standardSidebarView_"] [class*="rightColumn_"] * {
+    border-radius: 0 !important;
+}
+
+/* Vencord plugin / theme cards: square forum boxes */
+:is([class*="vc-addon-card"], [class*="vc-plugins-card"], [class*="vc-settings-card"], .vc-card) {
+    background-color: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* With the GameSenseGroups plugin: forum wording, "Last edited by name (date)" */
+[class*="messageContent_"] > span[class*="timestamp_"] time[datetime]::before {
+    content: var(--gs-edited-text, "Last edited (" attr(datetime) ")");
+}
+
+/* ================================================================== *
+ * Chat content: embeds, files, code, spoilers, reactions, polls,
+ * audio, system lines, tags. Forum boxes: dark inset, thin line, square.
+ * ================================================================== */
+
+/* Link / bot embeds: quote-box look with the coloured left edge kept */
+article[class*="embedFull_"],
+[class*="embedFull_"],
+[class*="embedCard_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-left-width: 3px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="embedFull_"] :is([class*="embedProvider_"], [class*="embedFooterText_"], [class*="embedFooter_"]) {
+    color: var(--gs-muted) !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+[class*="embedFull_"] :is([class*="embedAuthorName_"], [class*="embedFieldName_"]) {
+    color: var(--gs-strong) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="embedFull_"] :is([class*="embedTitle_"], [class*="embedTitleLink_"]) {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="embedFull_"] :is([class*="embedDescription_"], [class*="embedFieldValue_"]) {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+[class*="embedFull_"] :is(img, video, [class*="embedImage_"], [class*="embedThumbnail_"], [class*="embedVideo_"], [class*="embedMedia_"], [class*="imageWrapper_"]) {
+    border-radius: 0 !important;
+}
+
+/* Images and videos in posts: square, thin frame */
+li[id^="chat-messages-"] :is([class*="imageWrapper_"], [class*="mosaicItem_"], [class*="oneByOneGrid_"], [class*="visualMediaItemContainer_"], [class*="wrapperPaused_"], [class*="wrapperPlaying_"], [class*="wrapperControlsHidden_"]) {
+    border-radius: 0 !important;
+}
+
+/* File attachments */
+li[id^="chat-messages-"] :is([class*="nonMediaMosaicItem_"] > [class*="file_"], [class*="attachment_"][class*="newMosaicStyle_"], [class*="wrapperAudio_"], [class*="textContainer_"], [class*="fileWrapper_"]) {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+li[id^="chat-messages-"] :is([class*="fileNameLink_"], [class*="filenameLinkWrapper_"] a) {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+li[id^="chat-messages-"] :is([class*="metadata_"], [class*="metadataContent_"]) {
+    color: var(--gs-muted) !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+/* Audio / video players: flat bars, lime progress */
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) {
+    border-radius: 0 !important;
+}
+
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarWrapper_"],
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarWrapper_"]::before,
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarWrapper_"]::after,
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) :is([class*="mediaBarProgress_"], [class*="mediaBarPreview_"], [class*="buffer_"]) {
+    border-radius: 0 !important;
+}
+
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarProgress_"],
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarProgress_"]::before,
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarProgress_"]::after {
+    background-color: var(--gs-lime) !important;
+}
+
+:is([class*="wrapperAudio_"], [class*="videoControls_"], [class*="audioControls_"]) [class*="mediaBarGrabber_"] {
+    background: var(--gs-strong) !important;
+    border-radius: 0 !important;
+}
+
+/* Voice messages */
+[class*="voiceMessage_"],
+li[id^="chat-messages-"] [class*="container_"][class*="playing_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="voiceMessage_"] [class*="rippleContainer_"],
+[class*="voiceMessage_"] [class*="playButtonContainer_"] {
+    background: var(--gs-lime) !important;
+    border-radius: 0 !important;
+    color: var(--gs-ink) !important;
+}
+
+/* Code: inline and blocks, like the forum's code box */
+li[id^="chat-messages-"] [class*="markup_"] code,
+[class*="markup_"] code.inline {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4545 Consolas, "Lucida Console", monospace !important;
+}
+
+[class*="markup_"] pre {
+    border-radius: 0 !important;
+    max-width: 100% !important;
+}
+
+[class*="markup_"] pre code {
+    display: block;
+    padding: 8px 10px !important;
+}
+
+[class*="markup_"] pre code.hljs {
+    background: var(--gs-inset) !important;
+}
+
+.hljs-comment, .hljs-quote {
+    color: #7d7d79 !important;
+}
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name, .hljs-tag {
+    color: var(--gs-link) !important;
+}
+.hljs-string, .hljs-attr, .hljs-symbol, .hljs-bullet, .hljs-addition {
+    color: var(--gs-lime-hover) !important;
+}
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable {
+    color: #fc0 !important;
+}
+.hljs-title, .hljs-section, .hljs-type, .hljs-function {
+    color: var(--gs-notice-text) !important;
+}
+.hljs-deletion, .hljs-meta {
+    color: #ff6b6b !important;
+}
+
+/* Spoilers: a solid dark bar until clicked */
+[class*="spoilerContent_"][class*="hidden_"],
+span[class*="spoilerContent_"][aria-expanded="false"] {
+    background: #0c0c0c !important;
+    border-radius: 0 !important;
+}
+
+span[class*="spoilerContent_"][aria-expanded="true"],
+[class*="spoilerContent_"]:not([class*="hidden_"]) {
+    background: var(--gs-inset) !important;
+    border-radius: 0 !important;
+}
+
+[class*="spoilerWarning_"] {
+    background: var(--gs-raised) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    color: var(--gs-strong) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Reactions: small square chips, lime edge on your own */
+[class*="reactions_"] [class*="reaction_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="reactions_"] [class*="reaction_"]:hover {
+    border-color: var(--gs-edge) !important;
+}
+
+[class*="reactions_"] [class*="reaction_"][class*="reactionMe_"],
+[class*="reactions_"] [class*="reaction_"][aria-pressed="true"],
+[class*="reactions_"] [class*="reactionMe_"] {
+    background: var(--gs-selected) !important;
+    border-color: var(--gs-lime) !important;
+}
+
+[class*="reactions_"] [class*="reactionCount_"] {
+    color: var(--gs-text) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+}
+
+[class*="reactions_"] [class*="reactionBtn_"] {
+    border-radius: 0 !important;
+}
+
+/* Polls */
+[class*="pollContainer_"],
+li[id^="chat-messages-"] [class*="container_"] > [class*="pollAnswers_"] {
+    border-radius: 0 !important;
+}
+
+[class*="pollContainer_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+}
+
+[class*="pollQuestion_"],
+[class*="pollContainer_"] h2 {
+    color: var(--gs-strong) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="pollAnswerOption_"],
+[class*="pollContainer_"] [class*="answer_"],
+[class*="pollContainer_"] [class*="answerInner_"],
+[class*="pollContainer_"] [class*="votePercentageBar_"],
+[class*="pollContainer_"] [class*="voteBar_"] {
+    border-radius: 0 !important;
+}
+
+[class*="pollContainer_"] [class*="answer_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+}
+
+[class*="pollContainer_"] [class*="answer_"]:hover {
+    border-color: var(--gs-lime) !important;
+}
+
+[class*="pollContainer_"] :is([class*="pollAnswerText_"], [class*="label_"], span, div) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+}
+
+/* System lines (joins, boosts, pins, calls): quiet forum notice rows */
+[class*="isSystemMessage_"] {
+    color: var(--gs-muted) !important;
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+[class*="isSystemMessage_"] a,
+[class*="isSystemMessage_"] [class*="anchor_"] {
+    color: var(--gs-link) !important;
+}
+
+/* APP / bot / server tags: flat forum labels */
+[class*="botTag_"],
+[class*="botTagRegular_"],
+[class*="botTagCozy_"],
+[class*="botTagCompact_"] {
+    background: var(--gs-header) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    color: var(--gs-heading) !important;
+    font: 700 9px/1.4 var(--gs-font) !important;
+    height: auto !important;
+    padding: 0 3px !important;
+    text-transform: none !important;
+}
+
+[class*="botTag_"] [class*="botText_"] {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+[class*="botTag_"] svg {
+    display: none !important;
+}
+
+:is([class*="chipletContainerInner_"], [class*="guildTagPill_"], [class*="clanTagChiplet_"]) {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Typing line under the text box */
+[class*="typing_"] {
+    color: var(--gs-muted) !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+[class*="typing_"] strong {
+    color: var(--gs-text) !important;
+    font-weight: 700 !important;
+}
+
+/* ================================================================== *
+ * Chat tools: reply bar, upload row, autocomplete, search, inbox
+ * ================================================================== */
+
+/* "Replying to" and other bars stacked on the text box */
+[class*="attachedBars_"],
+[class*="stackedBars_"],
+[class*="replyBar_"],
+[class*="threadSuggestionBar_"],
+[class*="clipContainer_"] {
+    background: var(--gs-header) !important;
+    border-radius: 0 !important;
+    color: var(--gs-heading) !important;
+}
+
+[class*="replyBar_"] [class*="replyLabel_"],
+[class*="replyBar_"] [class*="replyLabel_"] * {
+    color: var(--gs-heading) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="replyBar_"] [class*="replyLabel_"] [class*="name_"] {
+    color: var(--gs-link) !important;
+    font-weight: 700 !important;
+}
+
+/* Files waiting to be sent */
+[class*="channelAttachmentArea_"] {
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+[class*="channelAttachmentArea_"] [class*="upload_"],
+[class*="uploadContainer_"] > [class*="upload_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="channelAttachmentArea_"] :is(img, video, [class*="spoilerContainer_"], [class*="imageContainer_"], [class*="actionBarContainer_"], [class*="wrapper_"]) {
+    border-radius: 0 !important;
+}
+
+/* Drag-and-drop upload overlay */
+[class*="uploadModal_"],
+[class*="uploadDropModal_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[class*="uploadModal_"] [class*="inner_"],
+[class*="uploadDropModal_"] [class*="inner_"] {
+    border: 1px dashed var(--gs-edge) !important;
+    border-radius: 0 !important;
+}
+
+[class*="uploadModal_"] [class*="bgScale_"],
+[class*="uploadDropModal_"] [class*="bgScale_"] {
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+/* @ / # / slash-command / emoji autocomplete above the text box */
+[class*="autocomplete_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[class*="autocomplete_"] [class*="autocompleteRowHeading_"],
+[class*="autocomplete_"] h3 {
+    color: var(--gs-heading) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+[class*="autocomplete_"] [class*="autocompleteRow_"] > [class*="base_"],
+[class*="autocomplete_"] [class*="autocompleteRow_"] [class*="clickable_"] {
+    border-radius: 0 !important;
+}
+
+[class*="autocomplete_"] [class*="autocompleteRow_"] [aria-selected="true"],
+[class*="autocomplete_"] [class*="autocompleteRow_"] [class*="selected_"] {
+    background: var(--gs-selected) !important;
+}
+
+[class*="autocomplete_"] :is([class*="autocompleteRowContentPrimary_"], [class*="autocompleteRowContentSecondary_"], [class*="autocompleteRowSubheading_"]) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+}
+
+/* Search: the filter dropdown and the results column */
+[class*="searchResultsWrap_"] {
+    background: var(--gs-panel) !important;
+    border-left: 1px solid var(--gs-line) !important;
+}
+
+[class*="searchResultsWrap_"] [class*="searchHeader_"] {
+    background: var(--gs-header) !important;
+    border-bottom: 2px solid var(--gs-lime) !important;
+    box-shadow: none !important;
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="searchResultsWrap_"] [class*="searchHeader_"] * {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+[class*="searchResultsWrap_"] :is([class*="searchResult_"], [class*="searchResultGroup_"], [class*="container_"][role="group"]) {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="searchResultsWrap_"] [class*="channelNameContainer_"],
+[class*="searchResultsWrap_"] [class*="channelName_"] {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="searchResultsWrap_"] [class*="pageButton_"],
+[class*="searchResultsWrap_"] [class*="roundButton_"],
+[class*="searchResultsWrap_"] [class*="pageControlContainer_"] button {
+    border-radius: 0 !important;
+}
+
+[class*="searchResultsWrap_"] [class*="activeButton_"] {
+    background: var(--gs-lime) !important;
+    color: var(--gs-ink) !important;
+}
+
+[class*="searchPopout_"],
+[class*="queryContainer_"],
+[id="search-results"] ~ [class*="container_"][class*="elevationBorderHigh_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+:is([class*="searchPopout_"], [class*="queryContainer_"]) [class*="option_"] {
+    border-radius: 0 !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+:is([class*="searchPopout_"], [class*="queryContainer_"]) [class*="option_"]:is([aria-selected="true"], :hover) {
+    background: var(--gs-selected) !important;
+}
+
+:is([class*="searchPopout_"], [class*="queryContainer_"]) :is([class*="searchFilter_"], [class*="searchAnswer_"]) {
+    background: var(--gs-inset) !important;
+    border-radius: 0 !important;
+    color: var(--gs-text) !important;
+}
+
+/* Inbox / mentions / pins popups */
+[class*="messagesPopoutWrap_"],
+[class*="recentMentionsPopout_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[class*="messagesPopoutWrap_"] > [class*="header_"],
+[class*="recentMentionsPopout_"] > [class*="header_"] {
+    background: var(--gs-header) !important;
+    border-bottom: 2px solid var(--gs-lime) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="messagesPopoutWrap_"] > [class*="header_"] :is(h1, h2, [class*="inboxTitle_"]),
+[class*="recentMentionsPopout_"] > [class*="header_"] :is(h1, h2, [class*="inboxTitle_"]) {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="messagesPopoutWrap_"] [class*="messageGroupWrapper_"],
+[class*="recentMentionsPopout_"] [class*="messageGroupWrapper_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="messagesPopoutWrap_"] [class*="channelHeader_"],
+[class*="recentMentionsPopout_"] [class*="channelHeader_"] {
+    background: none !important;
+    border-radius: 0 !important;
+}
+
+[class*="messagesPopoutWrap_"] [class*="jumpButton_"],
+[class*="recentMentionsPopout_"] [class*="jumpButton_"] {
+    background: var(--gs-raised) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    color: var(--gs-strong) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+}
+
+/* Toasts */
+[class*="toast_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+/* ================================================================== *
+ * Pickers: emoji, GIF, stickers
+ * ================================================================== */
+[class*="expressionPicker_"] > [class*="contentWrapper_"],
+[class*="emojiPicker_"],
+section[class*="positionContainer_"] > [class*="drawerSizingWrapper_"] > [class*="contentWrapper_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[class*="emojiPicker_"] {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+[class*="contentWrapper_"] > nav [class*="navList_"] {
+    background: var(--gs-header) !important;
+    border-bottom: 2px solid var(--gs-lime);
+    padding: 4px 8px 0 !important;
+}
+
+[class*="contentWrapper_"] > nav [class*="navButton_"],
+[class*="contentWrapper_"] > nav [class*="navItem_"] {
+    background: none !important;
+    border-radius: 0 !important;
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+    padding: 4px 8px !important;
+}
+
+[class*="contentWrapper_"] > nav [class*="navButtonActive_"],
+[class*="contentWrapper_"] > nav [class*="navButton_"][aria-selected="true"] {
+    background: var(--gs-panel) !important;
+    color: var(--gs-strong) !important;
+}
+
+[class*="contentWrapper_"] > nav [class*="navButton_"] * {
+    color: inherit !important;
+    font: inherit !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) :is([class*="header_"], [class*="emojiPickerHeader_"]) {
+    background: none !important;
+    box-shadow: none !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="categoryList_"],
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="categoryList_"] > * {
+    background: var(--gs-inset) !important;
+    border-radius: 0 !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="stickyHeader_"] :is([class*="header_"], [class*="wrapper_"]),
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="categorySection_"] [class*="headerLabel_"] {
+    color: var(--gs-heading) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) :is([class*="emojiItem_"], [class*="stickerNode_"], [class*="result_"], [class*="categoryFade_"], [class*="categoryItem_"], [class*="gif_"]) {
+    border-radius: 0 !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="emojiItemSelected_"] {
+    background: var(--gs-selected) !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="inspector_"] {
+    background: var(--gs-header) !important;
+    border-radius: 0 !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="inspector_"] * {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+}
+
+:is([class*="emojiPicker_"], [class*="contentWrapper_"]) [class*="diversitySelectorOptions_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+}
+
+/* ================================================================== *
+ * Server rail: folders as square groups
+ * ================================================================== */
+nav[class*="guilds_"] :is([class*="folderGroupBackground_"], [class*="folderGroup_"], [class*="folderHeader_"], [class*="folderIconWrapper_"], [class*="folderPreviewWrapper_"], [class*="folderButton_"], [class*="folderButtonInner_"], [class*="folderButtonContent_"]) {
+    border-radius: 0 !important;
+}
+
+nav[class*="guilds_"] [class*="folderGroupBackground_"] {
+    background: var(--gs-inset) !important;
+    box-shadow: inset 0 0 0 1px var(--gs-line);
+}
+
+nav[class*="guilds_"] [class*="folderIconWrapper_"],
+nav[class*="guilds_"] [class*="folderPreviewWrapper_"] {
+    background: var(--gs-raised) !important;
+}
+
+nav[class*="guilds_"] [class*="folderPreviewGuildIcon_"] {
+    border-radius: 0 !important;
+}
+
+/* ================================================================== *
+ * Popups that open in a layer (Inbox, search filters, ...): loader box
+ * ================================================================== */
+[class*="layerContainer_"] > [class*="layer_"] > div[class*="container_"],
+[class*="layerContainer_"] > [class*="layer_"] > div > div[class*="container_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[class*="layerContainer_"] [role="listbox"] :is([role="option"], [class*="option_"]) {
+    border-radius: 0 !important;
+}
+
+[class*="layerContainer_"] [role="listbox"] :is([role="option"], [class*="option_"]):is([aria-selected="true"], :hover) {
+    background: var(--gs-selected) !important;
+}
+
+[class*="layerContainer_"] [role="listbox"] :is([role="option"], [class*="option_"]) :is(div, span, strong) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+[class*="layerContainer_"] [role="listbox"] :is(h2, h3, [role="presentation"] > [class*="header_"], [class*="header_"]) {
+    color: var(--gs-heading) !important;
+    font: 700 10px/1.4 var(--gs-font) !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Inbox */
+[class*="headerTitle_"] [class*="inboxTitle_"],
+[class*="inboxTitle_"] {
+    color: var(--gs-heading) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="headerTitle_"] [class*="inboxIcon_"] {
+    height: 14px !important;
+    width: 14px !important;
+}
+
+[class*="headerTabs_"] [class*="tabBar_"] {
+    border-bottom: 2px solid var(--gs-lime) !important;
+    gap: 2px;
+    margin-top: 8px !important;
+    padding: 0 12px;
+}
+
+[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"] {
+    background: var(--gs-header) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: var(--gs-link) !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+}
+
+[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"]::after,
+[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"]::before {
+    display: none !important;
+}
+
+[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"] * {
+    color: inherit !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="headerTabs_"] [class*="tabBar_"] > [class*="tab_"][aria-selected="true"] {
+    background: var(--gs-lime) !important;
+    color: var(--gs-ink) !important;
+}
+
+[class*="tutorial_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+}
+
+[class*="tutorial_"] :is(h2, div) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+[data-unread-channel-id] > *,
+[data-unread-channel-id] [class*="channel_"],
+[data-unread-channel-id] [class*="messages_"],
+[data-unread-channel-id] [class*="messageContainer_"] {
+    border-radius: 0 !important;
+}
+
+[data-unread-channel-id] > * {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+}
+
+[data-unread-channel-id] :is(h2, [class*="channelName_"], [class*="guildName_"], [class*="subtext_"]) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+}
+
+[data-unread-channel-id] [class*="markup_"] {
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+[data-unread-channel-id] [class*="username_"] {
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[data-unread-channel-id] :is(button, [role="button"]) {
+    border-radius: 0 !important;
+}
+
+[id^="popout_"] > div[class*="container_"],
+[id^="popout_"] > div > div[class*="container_"],
+[id^="popout_"] > div > div > div[class*="container_"] {
+    background: var(--gs-panel) !important;
+    border: 1px solid var(--gs-edge) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 0 0 1px #0c0c0c !important;
+}
+
+[id^="popout_"] > div:not([class*="user-profile"]),
+[id^="popout_"] > div:not([class*="user-profile"]) > div {
+    border-radius: 0 !important;
+}
+
+[data-unread-channel-id] :is([class*="messageContent_"], [class*="messageContent_"] *, [class*="embedDescription_"], [class*="embedTitle_"]) {
+    font-family: var(--gs-font) !important;
+    font-size: 11px !important;
+    line-height: 1.4545 !important;
+}
+
+[data-unread-channel-id] :is([class*="timestamp_"], time) {
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+/* ================================================================== *
+ * Pages: Shop, Nitro, Quests, Discovery, soundboard, stage, onboarding.
+ * Their artwork stays; cards, buttons and text follow the forum.
+ * ================================================================== */
+:is([class*="shop_"], [class*="shopScroll_"], [class*="shopContainer_"], [class*="questHomePage_"], [class*="questHomeScroll_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) :is(div, a, button, img, video, li, section, article) {
+    border-radius: 0 !important;
+}
+
+:is([class*="shop_"], [class*="shopScroll_"], [class*="questHomePage_"], [class*="premiumBrandRefreshContainer_"], [class*="whatsNewSectionContainer_"], [class*="perkCardsContainer_"]) :is(h1, h2, h3, p, span, [data-text-variant]) {
+    font-family: var(--gs-font) !important;
+    letter-spacing: 0 !important;
+}
+
+:is([class*="perkCard_"], [class*="questTile_"], [class*="questCard_"], [class*="guildCard_"]) {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+:is([class*="perkCard_"], [class*="questTile_"], [class*="questCard_"], [class*="guildCard_"]):hover {
+    border-color: var(--gs-edge) !important;
+}
+
+:is([class*="perkCardHeading_"], [class*="guildCardHeaderTitle_"]) {
+    color: var(--gs-strong) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+:is([class*="perkCardDescription_"], [class*="perkCardText_"] div) {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+/* Soundboard */
+[class*="soundboardContainer_"],
+[class*="soundboard_"] {
+    background: var(--gs-panel) !important;
+    border-radius: 0 !important;
+}
+
+:is([class*="soundButton_"], [class*="soundButtonWrapper_"], [class*="soundAddButton_"], [class*="soundRow_"]) {
+    border-radius: 0 !important;
+    font-family: var(--gs-font) !important;
+}
+
+[class*="soundButton_"] {
+    background: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+}
+
+[class*="soundButton_"]:hover {
+    border-color: var(--gs-lime) !important;
+}
+
+[class*="soundName_"],
+[class*="soundText_"] {
+    font: 400 11px/1.4 var(--gs-font) !important;
+}
+
+/* Stage channels and the channel browser / onboarding */
+:is([class*="stageListenerPill_"], [class*="stageUpsellInline_"]) {
+    border-radius: 0 !important;
+}
+
+[class*="stageDescription_"] {
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+:is([class*="channelBrowser_"], [class*="onboardingContainer_"], [class*="onboardingStepContainer_"]) :is([class*="card_"], [class*="row_"], [class*="optionButton_"], button) {
+    border-radius: 0 !important;
+}
+
+:is([class*="channelBrowser_"], [class*="onboardingContainer_"]) :is(h1, h2, h3, div, span) {
+    font-family: var(--gs-font) !important;
+}
+
+[class*="discoveryHeader_"] {
+    background: var(--gs-header) !important;
+    border-radius: 0 !important;
+}
+
+/* Someone else's bio has no heading: full width, capped so blank lines
+   cannot push the rest of the profile off the page */
+.user-profile-modal-v2 section[class*="section_"] > [class*="bio_"] {
+    background: none !important;
+    grid-column: 1 / -1 !important;
+    max-height: 132px;
+    overflow: hidden auto !important;
+    padding: 0 !important;
+}
+
+/* Nitro home */
+:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) :is(div, a, button, img, video, li, section, article, table) {
+    border-radius: 0 !important;
+}
+
+:is([class*="whatsNewSectionContainer_"], [class*="bestOfNitroSectionContainer_"], [class*="planCardsContainer_"], [class*="planComparisonTableContainer_"], [class*="heroHeadingContainer_"]) :is(h1, h2, h3, p, span, [data-text-variant]) {
+    font-family: var(--gs-font) !important;
+    letter-spacing: 0 !important;
+}
+
+/* ================================================================== *
+ * Forum post info (GameSenseGroups plugin, "postInfo" setting):
+ * name, group title, avatar, tags, then Registered / Joined.
+ * ================================================================== */
+
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"] > [class*="contents_"]::before {
+    color: var(--gs-text);
+    content: var(--gs-title, "");
+    font: 700 11px/14px var(--gs-font);
+    left: 6px;
+    pointer-events: none;
+    position: absolute;
+    top: 49px;
+    white-space: nowrap;
+}
+
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"] > [class*="contents_"] > :is(img[class*="avatar_"], [class*="avatar_"]:not(img)) {
+    top: 68px !important;
+}
+
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::after {
+    color: var(--gs-text);
+    content: var(--gs-info, "");
+    font: 400 11px/14px var(--gs-font);
+    left: 6px;
+    pointer-events: none;
+    position: absolute;
+    white-space: pre;
+    z-index: 1;
+}
+
+/* "Liked by" as the forum's bar under the post text */
+li[id^="chat-messages-"] [class*="reactions_"] {
+    background: var(--gs-post-head, #2a2a29) !important;
+    border: 1px solid var(--gs-line) !important;
+    justify-self: stretch;
+    margin: 8px 0 4px !important;
+    padding: 4px 8px !important;
+    width: auto !important;
+}
+
+li[id^="chat-messages-"] [class*="reactions_"]::before {
+    margin-right: 24px;
+}
+
+/* File being uploaded (and plain file cards) */
+:is([class^="file_"], [class*=" file_"]) {
+    border: 1px solid var(--gs-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) :is([class*="filename_"], [class*="filenameLinkWrapper_"], [class*="fileNameLink_"]) {
+    color: var(--gs-link) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) :is([class*="size_"], [class*="rate_"], [class*="metadata_"]) {
+    color: var(--gs-muted) !important;
+    font: 400 10px/1.4 var(--gs-font) !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="progressContainer_"] :is(div, progress) {
+    border-radius: 0 !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="progressContainer_"] > * > * {
+    background-color: var(--gs-lime) !important;
+}
+
+/* Top-of-window notice bars: the forum's purple "unread messages" box */
+[class*="notice_"]:is([class*="colorDefault_"], [class*="colorBrand_"], [class*="colorInfo_"], [class*="colorNeutral_"], [class*="colorPremium_"], [class*="colorSuccess_"], [class*="colorCustom_"], [class*="colorSpotify_"], [class*="colorStreamerMode_"]) {
+    background: var(--gs-notice) !important;
+    border: 1px solid var(--gs-notice-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--gs-notice-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="notice_"]:is([class*="colorWarning_"], [class*="colorDanger_"]) {
+    border-radius: 0 !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="notice_"][class*="color"] :is([class*="button_"], [class*="buttonMinor_"]) {
+    background: none !important;
+    border: 1px solid var(--gs-notice-border) !important;
+    border-radius: 0 !important;
+    color: var(--gs-notice-text) !important;
+    font: 700 11px/1.4 var(--gs-font) !important;
+}
+
+[class*="notice_"][class*="color"] :is([class*="button_"], [class*="buttonMinor_"]):hover {
+    background: var(--gs-notice-border) !important;
+}
+
+[class*="notice_"][class*="color"] :is([class*="closeButton_"], [class*="closeIcon_"], svg) {
+    color: var(--gs-notice-text) !important;
+}
+
+/* Upload in progress: a slim forum row, not a card */
+:is([class^="file_"], [class*=" file_"]) {
+    align-items: center !important;
+    background: var(--gs-post-head, #2a2a29) !important;
+    padding: 5px 8px !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) > [class*="icon_"] {
+    height: 16px !important;
+    margin-inline-end: 6px !important;
+    width: 12px !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="filenameWrapper_"] {
+    align-items: baseline !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="progressContainer_"] {
+    height: 8px !important;
+    margin-top: 3px;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="progressContainer_"] > * {
+    background-color: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line);
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    height: 6px !important;
+}
+
+:is([class^="file_"], [class*=" file_"]) [class*="cancelButton_"] {
+    height: 14px !important;
+    margin-inline-start: 8px !important;
+    width: 14px !important;
+}
+
+/* Notice bar: same inset on both sides, like the forum's box */
+[class*="notice_"]:is([class*="colorDefault_"], [class*="colorBrand_"], [class*="colorInfo_"], [class*="colorNeutral_"], [class*="colorPremium_"], [class*="colorSuccess_"], [class*="colorCustom_"], [class*="colorSpotify_"], [class*="colorStreamerMode_"], [class*="colorWarning_"], [class*="colorDanger_"]) {
+    box-sizing: border-box;
+}
+
+/* Home button: "gs" mark in the logo's two colours */
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"] {
+    background: var(--gs-inset) !important;
+    box-shadow: inset 0 0 0 1px var(--gs-edge);
+    color: var(--gs-strong) !important;
+    font: 700 15px/1 Verdana, Arial, sans-serif !important;
+    letter-spacing: -1px;
+}
+
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"] > svg {
+    display: none !important;
+}
+
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"]::before {
+    color: var(--gs-strong);
+    content: "g";
+}
+
+nav[class*="guilds_"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"]::after {
+    color: var(--gs-lime);
+    content: "s";
+}
+
+[class*="notice_"]:is([class*="colorDefault_"], [class*="colorBrand_"], [class*="colorInfo_"], [class*="colorNeutral_"], [class*="colorPremium_"], [class*="colorSuccess_"], [class*="colorCustom_"], [class*="colorSpotify_"], [class*="colorStreamerMode_"], [class*="colorWarning_"], [class*="colorDanger_"]) {
+    align-items: center !important;
+    display: flex !important;
+    gap: 10px;
+    height: auto !important;
+    justify-content: center !important;
+    justify-self: stretch;
+    line-height: 1.4 !important;
+    margin: 3px 16px 3px 0 !important;
+    min-height: 24px;
+    padding: 3px 32px !important;
+    width: auto !important;
+}
+
+[class*="notice_"][class*="color"] :is([class*="button_"], [class*="buttonMinor_"]) {
+    height: auto !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 1px 8px !important;
+    position: static !important;
+    top: auto !important;
+}
+
+[class*="notice_"][class*="color"] [class*="closeButton_"] {
+    position: absolute !important;
+    right: 8px !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+}
+
+/* Nitro home cards (real class names) */
+[class*="cardContainer_"],
+[class*="cardContainer_"] :is(div, img, video, button, a),
+[class*="giftNitro_"],
+[class*="giftNitro_"] :is(div, img, button, a),
+[class*="gradientBackground_"] {
+    border-radius: 0 !important;
+}
+
+[class*="cardContainer_"] > [class*="card_"] {
+    background-color: var(--gs-inset) !important;
+    border: 1px solid var(--gs-line) !important;
+    box-shadow: none !important;
+}
+
+[class*="cardContainer_"] > [class*="card_"]:hover {
+    border-color: var(--gs-edge) !important;
+}
+
+[class*="cardContainer_"] [class*="textContent_"] h2 {
+    color: var(--gs-strong) !important;
+    font: 700 12px/1.4 var(--gs-font) !important;
+}
+
+[class*="cardContainer_"] [class*="description_"] {
+    color: var(--gs-text) !important;
+    font: 400 11px/1.4545 var(--gs-font) !important;
+}
+
+[data-text-variant^="nitro"] {
+    font-family: var(--gs-font) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Pictures inside pins / inbox / search results: square like in chat */
+:is([class*="messageGroupWrapper_"], [class*="searchResultsWrap_"], [data-unread-channel-id]) :is(img, video, [class*="imageWrapper_"], [class*="mosaicItem_"], [class*="oneByOneGrid_"], [class*="imageContainer_"], [class*="clickableWrapper_"], [class*="loadingOverlay_"]) {
+    border-radius: 0 !important;
+}
+
+/* Post info sits directly under the avatar; server tags go below it.
+   DMs ("...-0") have one info line, servers two. */
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::after {
+    top: calc(var(--gs-avatar) + 73px);
+}
+
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]) {
+    top: calc(var(--gs-avatar) + 72px);
+}
+
+li[id^="chat-messages-"][data-gs-info$="-0"] > [class*="groupStart_"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]) {
+    top: calc(var(--gs-avatar) + 58px);
+}
+
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::before {
+    height: calc(var(--gs-avatar) + 128px);
+}
+
+li[id^="chat-messages-"][data-gs-info$="-0"] > [class*="groupStart_"]:not([class*="isSystemMessage_"])::before {
+    height: calc(var(--gs-avatar) + 114px);
+}
+
+/* System lines (calls, joins, pins) carry no group title. */
+li[id^="chat-messages-"] > [class*="isSystemMessage_"] > [class*="contents_"]::before {
+    content: none !important;
+}
