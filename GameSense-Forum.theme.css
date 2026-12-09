@@ -1393,10 +1393,8 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > [class*="ti
 
 /* Replies are forum quote boxes: "name wrote:" over the quoted text */
 li[id^="chat-messages-"] [class*="repliedMessage_"] {
-    align-items: flex-start !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 4px;
     height: auto !important;
     margin: 4px 11px 8px !important;
     max-height: none !important;
@@ -5211,4 +5209,51 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     pointer-events: none;
     position: absolute;
     z-index: 10;
+}
+
+/* Quote box: the server tag sits after "name wrote:" as a bare icon and
+ * letters, and the quoted line gets room so its descenders are not cut. */
+li[id^="chat-messages-"] [class*="repliedMessage_"] {
+    align-items: center !important;
+    flex-flow: row wrap !important;
+    gap: 4px 6px;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] > [class*="username_"] {
+    order: 1;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] > :not([class*="username_"]):not([class*="repliedTextPreview_"]) {
+    order: 2;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="chipletContainerInner_"] {
+    align-items: center;
+    background: none !important;
+    border: 0 !important;
+    display: flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="copyOnlyText_"] {
+    display: none !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="tagText_"] {
+    color: var(--gs-text) !important;
+    font: 700 10px/14px var(--gs-font) !important;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] > [class*="repliedTextPreview_"] {
+    flex: 0 0 100%;
+    order: 3;
+}
+
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="repliedTextPreview_"],
+li[id^="chat-messages-"] [class*="repliedMessage_"] [class*="repliedTextContent_"] {
+    line-height: 16px !important;
+    max-height: none !important;
+    min-height: 16px;
+    padding-bottom: 2px;
 }
