@@ -2,7 +2,7 @@
  * @name GameSense Forum
  * @author GameSense Forum theme contributors
  * @description A compact, forum-inspired dark theme for Discord. Companion to the GameSense Forum Steam theme: same palette, spectrum stripe, lime actions, blue links and purple notifications.
- * @version 1.6.1
+ * @version 1.6.2
  */
 
 /* ------------------------------------------------------------------ *
@@ -5193,4 +5193,22 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     height: 12px !important;
     margin: 0 !important;
     width: 12px !important;
+}
+
+/* The popout's stripe is drawn again on top of its contents: a profile
+ * with its own banner or colours covers the background layer. */
+.user-profile-popout {
+    position: relative;
+}
+
+.user-profile-popout::after {
+    animation: gs-rgb-slide var(--gs-rgb-speed) linear infinite var(--gs-rgb-direction);
+    animation-play-state: var(--gs-rgb-state);
+    background: var(--gs-spectrum-loop) var(--gs-rgb-x) 0 / 200% 100% repeat-x;
+    content: "";
+    height: var(--gs-rgb-size);
+    inset: 0 0 auto 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 10;
 }
