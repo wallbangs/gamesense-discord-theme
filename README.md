@@ -6,7 +6,7 @@ I liked how the GameSense forum looks, so I brought it to Discord. Chat reads li
 
 ## Previews
 
-![GameSense Discord Theme showcase with 13 screenshots covering server chat, calls, forum-style posts, the loading screen, friends, direct messages, profiles, settings, Shop and Quests](https://i.imgur.com/ahnbWrm.jpeg)
+![GameSense Discord Theme showcase with 13 screenshots covering server chat, calls, forum-style posts, the loading screen, friends, direct messages, profiles, settings, Shop and Quests](https://i.imgur.com/MXFflUm.jpeg)
 
 ## What you get
 
