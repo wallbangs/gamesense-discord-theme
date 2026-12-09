@@ -2,7 +2,7 @@
  * @name GameSense Forum
  * @author GameSense Forum theme contributors
  * @description A compact, forum-inspired dark theme for Discord. Companion to the GameSense Forum Steam theme: same palette, spectrum stripe, lime actions, blue links and purple notifications.
- * @version 1.6.0
+ * @version 1.6.1
  */
 
 /* ------------------------------------------------------------------ *
@@ -906,7 +906,6 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     max-width: calc(var(--gs-post-left) - 8px);
     position: absolute;
     text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 li[id^="chat-messages-"] [class*="headerText_"] [class*="username_"] {
@@ -5064,12 +5063,6 @@ form[class*="authBox_"]::before,
     animation-play-state: running, var(--gs-rgb-state);
 }
 
-/* A role icon and a server tag share the row under the post info:
- * the icon sits first and the tag moves over to make room. */
-li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="hasRoleIcon_"] > span > [class*="chipletContainerInner_"] {
-    margin-left: 22px !important;
-}
-
 /* ------------------------------------------------------------------ *
  * Incoming call popup (current markup): loader box with the spectrum
  * line, square avatar, flat square buttons.
@@ -5132,4 +5125,72 @@ li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class
     border-radius: 0 !important;
     color: var(--gs-text) !important;
     font: 400 11px/1.5 var(--gs-font) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Role icon and server tag sit on the name line: name, role icon, tag.
+ * The tag is the bare icon and letters, without its pill.
+ * ------------------------------------------------------------------ */
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > [class*="username_"] {
+    flex: 0 1 auto;
+    min-width: 0;
+    order: 1;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]):not([class*="hiddenVisually_"]),
+li[id^="chat-messages-"][data-gs-info] > [class*="groupStart_"] > [class*="contents_"] > h3 > [class*="headerText_"] > :not([class*="username_"]):not([class*="hiddenVisually_"]) {
+    display: contents;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > span > * {
+    flex: none;
+    order: 2;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > span > [class*="copyOnlyText_"] {
+    display: none !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > span > [class*="chipletContainerInner_"] {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    order: 3;
+    padding: 0 !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] [class*="roleIcon_"] {
+    display: block;
+    height: 14px !important;
+    margin: 0 !important;
+    width: 14px !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > span > [class*="chipletContainerInner_"],
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] > span > [class*="chipletContainerInner_"] > span {
+    align-items: center;
+    display: flex !important;
+    gap: 3px;
+    height: 14px !important;
+    line-height: 14px !important;
+    overflow: visible !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] [class*="tagText_"] {
+    color: var(--gs-text) !important;
+    font: 700 10px/14px var(--gs-font) !important;
+}
+
+li[id^="chat-messages-"] > [role="article"] > [class*="contents_"] > h3 > [class*="headerText_"] [class*="badge_"] {
+    height: 12px !important;
+    margin: 0 !important;
+    width: 12px !important;
 }
